@@ -280,6 +280,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .rowmenu{position:absolute;left:50%;transform:translate(-50%,6px);z-index:5;display:flex;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 28px -12px rgba(38,33,92,.5)}
 .rowmenu button{white-space:nowrap;min-height:40px;border-radius:10px;border:0;background:var(--t50);color:var(--t8);font-size:14px;font-weight:600;padding:0 12px}
 .rowmenu button:disabled{opacity:.35}
+.shcur{position:absolute;z-index:4;pointer-events:none;border-radius:6px;background:rgba(232,86,47,.28);box-shadow:inset 0 0 0 2px #E8562F;transition:left .04s}
+.rowmenu button.play{background:var(--t6);color:#fff}
 .rowmenu button.del{background:#D85A30;color:#fff}
 /* practice — orange-red accent, selections filled */
 #view-practice{--pk:#E8562F;--pkd:#C2421F}
@@ -392,7 +394,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.38</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.39</span></div>
       </div>
     </div>
   </header>
@@ -488,7 +490,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       </div>
       <div class="shcount" id="shCount"></div>
       <div class="preview">
-        <div class="pvwrap" id="shPv"><canvas id="shCanvas" width="1240" height="1754"></canvas><div class="rowmenu" id="shMenu" hidden></div></div>
+        <div class="pvwrap" id="shPv"><canvas id="shCanvas" width="1240" height="1754"></canvas><div class="rowmenu" id="shMenu" hidden></div><div class="shcur" id="shCur" hidden></div></div>
         <div class="pvnav" id="shPvNav"><button class="ibtn" id="shPrev" aria-label="prev">‹</button><span id="shPage"></span><button class="ibtn" id="shNext" aria-label="next">›</button></div>
         <div class="edhint" id="shHint"></div>
       </div>
@@ -540,7 +542,7 @@ const T = {
       sigLocked:'אפשר לשנות משקל רק בדף ריק',div:{'44':{1:'רבעים',2:'שמיניות',3:'טריולות',4:'שש-עשריות'},'68':{3:'שמיניות',6:'שש-עשריות'}},
       rndRes:{'44':[[2,'שמיניות'],[4,'שש-עשריות']],'68':[[3,'שמיניות'],[6,'שש-עשריות']]},footer:'StrumStorage · נוצר על ידי דין קילשטיין',
       noRows:'הוסיפו לפחות פריטה אחת',failed:'הייצוא לא הצליח',
-      srcs:{lib:'מחסן',mine:'שלי',rnd:'רנדומלית',new:'+ חדשה'},newRow:'חדשה',addToSheet:'הוסף לדף',up:'↑ למעלה',down:'↓ למטה',hint:'לחיצה על פריטה בדף: הזזה או מחיקה',pdf:'PDF ⤓',share:'שתף',viewT:'קיבלת דף · עדיין לא נשמר אצלך'},
+      srcs:{lib:'מחסן',mine:'שלי',rnd:'רנדומלית',new:'+ חדשה'},newRow:'חדשה',addToSheet:'הוסף לדף',up:'↑ למעלה',down:'↓ למטה',hint:'לחיצה על פריטה בדף: נגינה, הזזה או מחיקה',hintView:'לחיצה על פריטה בדף מנגנת אותה',pdf:'PDF ⤓',play:'▶ נגן',stopRow:'■ עצור',share:'שתף',viewT:'קיבלת דף · עדיין לא נשמר אצלך'},
     shr:{copied:'הקישור הועתק',gotSheet:'קיבלת דף פריטות',gotPat:'קיבלת פריטה',save:'שמור אצלי',view:'רק להציג',close:'סגור',savedSheet:'הדף נשמר אצלך',savedPat:'הפריטה נשמרה ב"הפריטות שלי"',already:'הפריטה הזו כבר שמורה אצלך',bad:'הקישור לא תקין',msgSheet:t=>`דף פריטות: ${t}`,msgPat:t=>`פריטה: ${t}`},
     soonEd:['העורך בדרך','בניית פריטה משלכם תגיע בגרסה הבאה.'],
     credit:'נוצר על ידי דין קילשטיין'},
@@ -583,7 +585,7 @@ const T = {
       sigLocked:'The meter can change only on an empty sheet',div:{'44':{1:'Quarters',2:'Eighths',3:'Triplets',4:'Sixteenths'},'68':{3:'Eighths',6:'Sixteenths'}},
       rndRes:{'44':[[2,'Eighths'],[4,'Sixteenths']],'68':[[3,'Eighths'],[6,'Sixteenths']]},footer:'StrumStorage · by Dean Kilshtein',
       noRows:'Add at least one pattern',failed:'Export failed',
-      srcs:{lib:'Library',mine:'Mine',rnd:'Random',new:'+ New'},newRow:'New',addToSheet:'Add to sheet',up:'↑ Up',down:'↓ Down',hint:'Tap a pattern on the page to move or delete it',pdf:'PDF ⤓',share:'Share',viewT:'You got a sheet · not saved yet'},
+      srcs:{lib:'Library',mine:'Mine',rnd:'Random',new:'+ New'},newRow:'New',addToSheet:'Add to sheet',up:'↑ Up',down:'↓ Down',hint:'Tap a pattern on the page to play, move or delete it',hintView:'Tap a pattern on the page to play it',pdf:'PDF ⤓',play:'▶ Play',stopRow:'■ Stop',share:'Share',viewT:'You got a sheet · not saved yet'},
     shr:{copied:'Link copied',gotSheet:'You got a pattern sheet',gotPat:'You got a pattern',save:'Save to my app',view:'Just view',close:'Close',savedSheet:'Sheet saved',savedPat:'Saved to "My patterns"',already:'You already have this pattern',bad:'Invalid link',msgSheet:t=>`Pattern sheet: ${t}`,msgPat:t=>`Pattern: ${t}`},
     soonEd:['Editor coming','Building your own pattern arrives in the next version.'],
     credit:'Created by Dean Kilshtein'}
@@ -742,6 +744,7 @@ function setPlayIcon(){
     libEls[id].btn.innerHTML=on?ICON_STOP:ICON_PLAY;
     libEls[id].btn.classList.toggle('on',on);
   });
+  if(S.tab==='sheets'){const on=playing&&shPlay!==null;$('stickyTop').hidden=!on;$('controls').hidden=!on;const b=$('shMenu').querySelector('[data-a="pl"]');if(b)b.textContent=on&&shSel===shPlay?T[S.lang].sh.stopRow:T[S.lang].sh.play;}
   if(rcvPat&&rcvPat.btn){rcvPat.btn.innerHTML=playing?ICON_STOP:ICON_PLAY;rcvPat.btn.classList.toggle('on',playing);}
   if($('bPlay')){$('bPlay').innerHTML=playing&&S.ed.open?ICON_STOP:ICON_PLAY;$('bPlay').classList.toggle('on',playing&&S.ed.open);}
   rowEls.forEach((r,i)=>{const on=playing&&S.tab==='compare'&&i===S.active;r.el.querySelector('.listen').textContent=on?T[S.lang].listen:T[S.lang].tapToListen;});
@@ -1029,12 +1032,14 @@ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('sho
 /* ---------- sheets ---------- */
 if(!Array.isArray(S.sheets)) S.sheets=[];
 let shPick=null, shPage=0, shPages=[];
+let shPlay=null, shPlayPat=null; /* the sheet row now playing */
 let shView=null; /* a received sheet shown without saving */
 const curSheet=()=>shView||S.sheets.find(x=>x.id===S.shOpen)||null;
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
 function arrowsOf(s){return s.split(' ').map(g=>[...g.replace(/>/g,'')].map(c=>c==='D'?'↓':c==='U'?'↑':'·').join('')).join('  ');}
 function groupRows(sh){sh.names=false;sh.rows=sh.rows.map((r,i)=>[r,i]).sort((a,b)=>a[0].res-b[0].res||a[1]-b[1]).map(x=>x[0]);}
 function renderSheets(){
+  if(playing&&shPlay!==null) stop();
   const t=T[S.lang].sh, sh=curSheet();
   if(sh) groupRows(sh);
   $('shListView').hidden=!!sh; $('shEdView').hidden=!sh;
@@ -1068,7 +1073,7 @@ function renderSheets(){
   if(document.activeElement!==$('shName')) $('shName').value=sh.title;
   $('shSig').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sig===sh.m));
   $('shRef').textContent=t.ref; $('shRef').classList.toggle('on',sh.ref);
-  $('shExport').textContent=t.pdf; $('shHint').textContent=sh.rows.length&&!shView?t.hint:'';
+  $('shExport').textContent=t.pdf; $('shHint').textContent=sh.rows.length?(shView?t.hintView:t.hint):'';
   const cnt={}; sh.rows.forEach(r=>cnt[r.res]=(cnt[r.res]||0)+1);
   $('shCount').textContent=sh.rows.length?Object.keys(cnt).sort((a,b)=>a-b).map(r=>`${cnt[r]} ${t.div[sh.m][r]}`).join(' · '):t.empty;
   renderStrip(sh);
@@ -1129,12 +1134,32 @@ function renderStrip(sh){
     t.rndRes[sh.m].forEach(([r,n])=>card(n,'? ? ? ?',()=>{const c=randomCells(sh.m,r);addRow(sh,{res:r,s:patStr(sh.m,r,c),name:t.rndName});},true));
   }
 }
+/* play one row of the sheet, looping, with a moving marker over the page */
+function playSheetRow(k){
+  const sh=curSheet(); if(!sh||!sh.rows[k]) return;
+  const again=playing&&shPlay===k;
+  if(playing) stop();
+  if(again) return;
+  if(S.sig!==sh.m){S.sig=sh.m;normalizeLibrary();save();setBpm(curBpm());renderText();renderRows();renderLibrary();renderEditor();}
+  shPlay=k; shPlayPat={res:sh.rows[k].res,cells:parsePat(sh.rows[k].s)};
+  start();
+}
+function shMark(ci){
+  const el=$('shCur'), cv=$('shCanvas'), h=(cv._hits||[]).find(x=>x.k===shPlay);
+  if(!h||ci==null){el.hidden=true;return;}
+  const sc=cv.clientWidth/PW, x=h.xs[ci]; if(x==null){el.hidden=true;return;}
+  el.style.left=((x-h.cw/2+2)*sc)+'px'; el.style.width=((h.cw-4)*sc)+'px';
+  el.style.top=(h.y0*sc)+'px'; el.style.height=((h.y1-h.y0)*sc)+'px'; el.hidden=false;
+}
 function openRowMenu(k,y1){
   const sh=curSheet(), t=T[S.lang].sh, M=$('shMenu'), r=sh.rows[k];
   shSel=k; drawPreview(sh);
   const canUp=k>0&&sh.rows[k-1].res===r.res, canDn=k<sh.rows.length-1&&sh.rows[k+1].res===r.res;
-  M.innerHTML=`<button data-a="up"${canUp?'':' disabled'}>${t.up}</button><button data-a="dn"${canDn?'':' disabled'}>${t.down}</button><button class="del" data-a="x">${t.del}</button>`;
+  const pl=playing&&shPlay===k;
+  M.innerHTML=`<button class="play" data-a="pl">${pl?t.stopRow:t.play}</button>`+(shView?'':`<button data-a="up"${canUp?'':' disabled'}>${t.up}</button><button data-a="dn"${canDn?'':' disabled'}>${t.down}</button><button class="del" data-a="x">${t.del}</button>`);
   M.style.top=(y1/PH*$('shCanvas').clientHeight)+'px'; M.hidden=false;
+  M.querySelector('[data-a="pl"]').addEventListener('click',e=>{e.stopPropagation();playSheetRow(k);});
+  if(shView) return;
   M.querySelector('[data-a="up"]').addEventListener('click',e=>{e.stopPropagation();[sh.rows[k-1],sh.rows[k]]=[sh.rows[k],sh.rows[k-1]];save();renderSheets();});
   M.querySelector('[data-a="dn"]').addEventListener('click',e=>{e.stopPropagation();[sh.rows[k+1],sh.rows[k]]=[sh.rows[k],sh.rows[k+1]];save();renderSheets();});
   M.querySelector('[data-a="x"]').addEventListener('click',e=>{e.stopPropagation();sh.rows.splice(k,1);save();renderSheets();toast(t.deleted);});
@@ -1204,7 +1229,7 @@ function drawPage(sh,items,pi,pn,cv,styleOverride){
     }
     first=false;
     const top=y+6, bh=rh-16, mid=top+bh/2;
-    if(!it.ref){(cv._hits||(cv._hits=[])).push({k:it.num-1,y0:top,y1:top+bh});if(cv.id==='shCanvas'&&shSel===it.num-1){g.fillStyle='#E6E2FB';rr(g,M-14,top-4,PW-2*M+28,bh+8,16);g.fill();}}
+    if(!it.ref){(cv._hits||(cv._hits=[])).push({k:it.num-1,y0:top,y1:top+bh,cw,xs:Array.from({length:n},(_,j)=>cx(j))});if(cv.id==='shCanvas'&&shSel===it.num-1){g.fillStyle='#E6E2FB';rr(g,M-14,top-4,PW-2*M+28,bh+8,16);g.fill();}}
     if(st==='cards'){g.fillStyle=it.ref?'#FFFFFF':'#F4F2FC';rr(g,M-10,top,PW-2*M+20,bh,22);g.fill();if(it.ref){g.setLineDash([10,8]);g.strokeStyle='#B9B4E6';g.lineWidth=2;g.stroke();g.setLineDash([]);}}
     if(st==='bars'){
       for(let b=0;b<beats;b++){if(b%2===0){g.fillStyle='#F4F3F8';g.fillRect(gx0+b*(bw+gap)-gap/2,top,bw+gap,bh);}}
@@ -1528,6 +1553,12 @@ function scheduler(){
         }
         clickOn=p.res<=2||(S.sig==='68'&&p.res===3);
       }
+    }else if(S.tab==='sheets'&&shPlayPat){
+      const p=shPlayPat, step=cfg.tpb/p.res;
+      if(tick%step===0){const ci=tick/step,c=p.cells[ci];queue.push({time:nextTime,shr:true,cell:ci});if(c&&c.h) strum(nextTime,c.h,tick===0?2:0,tick%cfg.tpb===0);}
+      clickOn=p.res<=2||(S.sig==='68'&&p.res===3);
+    }else if(S.tab==='sheets'){
+      clickOn=false;
     }else if(S.tab==='editor'){
       const p=S.ed.open?draftPat():minePat(), step=p?cfg.tpb/p.res:1;
       if(p&&tick%step===0){
@@ -1569,7 +1600,9 @@ function draw(){
   const now=ctx.currentTime;
   while(queue.length && queue[0].time<=now){
     const ev=queue.shift();
-    if(ev.rcv){
+    if(ev.shr){
+      if(shPlay!==null) shMark(ev.cell);
+    }else if(ev.rcv){
       if(!rcvPat) continue;
       if(rcvNow) rcvNow.classList.remove('now'); rcvNow=rcvPat.els[ev.cell]; rcvNow&&rcvNow.classList.add('now');
     }else if(ev.pr){
@@ -1606,6 +1639,7 @@ function stop(){
   if(libNow){libNow.classList.remove('now');libNow=null;}
   if(edNow){edNow.classList.remove('now');edNow=null;}
   if(rcvNow){rcvNow.classList.remove('now');rcvNow=null;}
+  if(shPlay!==null){shPlay=null;shPlayPat=null;$('shCur').hidden=true;}
   if(PR.running&&!PR.done){PR.running=false;clearInterval(prClockT);if(S.bpms[S.sig]!==PR.startBpm)setBpm(PR.startBpm);try{prWake&&prWake.release();}catch(e){}}
   setPlayIcon(); save();
 }
@@ -1640,7 +1674,7 @@ $('p1').addEventListener('click',()=>setBpm(curBpm()+1));
 $('p5').addEventListener('click',()=>setBpm(curBpm()+5));
 let taps=[];
 $('tapBtn').addEventListener('click',()=>{const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);if(taps.length>5)taps.shift();if(taps.length>=2){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/iv);}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rcv').hidden){closeRecv();return;}if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();if(!$('rcv').hidden){if(rcvPat)playing?stop():start();return;}if(S.tab==='practice'){PR.running?prFinish():(PR.done?null:prStart());return;}playing?stop():start();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rcv').hidden){closeRecv();return;}if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();if(!$('rcv').hidden){if(rcvPat)playing?stop():start();return;}if(S.tab==='sheets'){if(playing)stop();return;}if(S.tab==='practice'){PR.running?prFinish():(PR.done?null:prStart());return;}playing?stop():start();}});
 
 $('edName').addEventListener('input',e=>{S.ed.name=e.target.value;});
 $('heroAdd').addEventListener('click',()=>openBuilder());
@@ -1663,7 +1697,6 @@ $('shNext').addEventListener('click',()=>{if(shPage<shPages.length-1){shPage++;s
 $('shExport').addEventListener('click',exportSheet);
 $('shCanvas').addEventListener('click',e=>{
   e.stopPropagation();
-  if(shView) return;
   const cv=$('shCanvas'), r=cv.getBoundingClientRect(), y=(e.clientY-r.top)/r.height*PH;
   const hit=(cv._hits||[]).find(h=>y>=h.y0-10&&y<=h.y1+10);
   if(!hit||shSel===hit.k){shSel=null;$('shMenu').hidden=true;drawPreview(curSheet());return;}
