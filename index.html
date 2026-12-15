@@ -16,7 +16,7 @@ catch(e){document.documentElement.dataset.theme='light';}
 <style>
 [hidden]{display:none!important}
 :root{
-  --ink:#26215C; --ink2:#534AB7; --mut:#7F77DD; --bg:#FBFAFF; --card:#FFFFFF; --line:#E4E2F7;
+  --ink:#26215C; --ink2:#534AB7; --mut:#655DC2; --bg:#FBFAFF; --card:#FFFFFF; --line:#E4E2F7;
   --t50:#EEEDFE; --t4:#7F77DD; --t6:#534AB7; --t8:#3C3489;
   --play:#534AB7; --playfg:#FFFFFF; --playon:#D85A30; --playonfg:#FFFFFF;
   --cellH:44px; --pcH:46px;
@@ -380,6 +380,16 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
 @media (max-width:640px){.pgrid.r4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:420px){.grid{gap:5px}.beat{gap:2px}.cell{border-radius:7px}.cell .ar{font-size:15px}.controls{padding:10px}.sq{width:38px;height:38px}.bpm{min-width:64px}.bpm b{font-size:24px}.top{gap:16px}.seg button{padding:8px 14px}.pbeat{gap:2px}.pgrid{gap:6px}.pcard{padding:10px 10px 12px}}
 @media (max-width:640px){.toast{bottom:calc(92px + env(safe-area-inset-bottom));z-index:35}}
+/* v1.40: touch targets of at least 44px */
+.pill{min-height:44px}.pill.gear{min-width:44px}.sigseg button{min-height:44px}#bpmRange{height:44px}
+@media (max-width:480px){.sigseg{gap:2px;padding:3px}.sigseg button{min-width:42px;padding:0 4px}}
+@media (max-width:380px){header{gap:6px}.logo{gap:5px}.logo h1{font-size:16px}}
+.lvchip,.btn.sm,.tgl,.rowmenu button,.prchip,.prseg button,.shrecv .btn{min-height:44px}
+.pact button{min-height:44px;min-width:44px}.mytop+.plist .pplay,#mineList .pplay{width:44px!important;height:44px!important}
+.prsrc .opts button{min-height:44px;min-width:44px}
+.switch::before{content:"";position:absolute;inset:-7px -2px}/* the switch keeps its look, the touch area grows to 44px */
+@media (max-width:420px){.pact button{min-width:44px}}
+.prsrc.on .ck,.prsrc .opts button.on{background:var(--pkd);border-color:var(--pkd)}/* white text readable on the selected chips */
 </style>
 </head>
 <body>
@@ -394,7 +404,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.39</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.42</span></div>
       </div>
     </div>
   </header>
@@ -417,7 +427,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
     <div hidden><button class="play" id="playBtn"></button><button id="m5"></button><button id="m1"></button><button id="p1"></button><button id="p5"></button><div class="chips" id="chips"></div></div>
   </div>
   </div>
-  <div class="seg sigseg" id="sigSeg"><button data-sig="44">4/4</button><button data-sig="68">6/8</button></div>
+  <div class="seg sigseg" id="sigSeg"><button data-sig="44">4/4</button><button data-sig="34">3/4</button><button data-sig="68">6/8</button></div>
 
   <section id="view-compare">
     <div class="rows" id="rows"></div>
@@ -483,7 +493,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       <div class="shrecv" id="shRecv" hidden><span id="shRecvT"></span><button class="btn pri" id="shRecvSave"></button></div>
       <div class="shtop"><button class="backbtn" id="shBack"></button><input class="edname" id="shName" maxlength="50" autocomplete="off"></div>
       <div class="shbtns"><button class="sharebtn" id="shShare"></button><button class="pdfbtn" id="shExport"></button></div>
-      <div class="shmeta"><div class="seg minis" id="shSig"><button data-sig="44">4/4</button><button data-sig="68">6/8</button></div><button class="tgl" id="shRef"></button></div>
+      <div class="shmeta"><div class="seg minis" id="shSig"><button data-sig="44">4/4</button><button data-sig="34">3/4</button><button data-sig="68">6/8</button></div><button class="tgl" id="shRef"></button></div>
       <div class="strip">
         <div class="stripsrc" id="shSrc"></div>
         <div class="striprow" id="shStrip"></div>
@@ -506,18 +516,21 @@ const T = {
   he:{lang:'עב',other:'EN',tagline:'מחסן הפריטות',
     langLbl:'שפה',settings:'הגדרות',
     tabs:{practice:'תרגול',compare:'השוואה',library:'מחסן',editor:'עורך',sheets:'דפים'},
-    tap:'Tap',play:'נגן',stop:'עצור',toDark:'מצב כהה',toLight:'מצב בהיר',
+    tap:'הקשה',play:'נגן',stop:'עצור',toDark:'מצב כהה',toLight:'מצב בהיר',
     listen:'נשמע',tapToListen:'לחצו לשמיעה',
     lvl:'רמה',all:'הכל',count:n=>`${n} פריטות`,
-    levels44:{1:'שמיניות, מכה על כל פעמה',2:'סינקופות, טריולות ושאפל',3:'שש-עשריות'},
-    levels68:{1:'שמיניות, מכה בכל קבוצה',2:'שמיניות עם סינקופה',3:'שש-עשריות'},
+    levels44:{1:'ערכים ארוכים ושמיניות פשוטות',2:'סינקופות, טריולות ושאפל',3:'שש-עשריות'},
+    levels68:{1:'ערכים ארוכים ושמיניות פשוטות',2:'שמיניות עם סינקופה',3:'שש-עשריות'},
     rows44:[['שלמים','מכה אחת בתיבה'],['חצאים','מכה כל 2 פעמות'],['רבעים','מכה אחת בפעמה'],['שמיניות','2 בפעמה'],['טריולות','3 בפעמה'],['שש-עשריות','4 בפעמה']],
     rows68:[['פעמות','רבע מנוקד · 2 בתיבה'],['שמיניות','3 בפעמה'],['שש-עשריות','6 בפעמה']],
     note44:['הפעמה לא משתנה. רק מספר המכות בתוכה גדל.','שמיניות: המספרים דאון, ה-& אפ. שש-עשריות: המספרים וה-& דאון, e ו-a אפ.','טריולות: היד מחליפה כיוון ברצף, לכן כל פעמה שנייה מתחילה באפ.'],
+    levels34:{1:'ערכים ארוכים ושמיניות פשוטות',2:'סינקופות, טריולות ושאפל',3:'שש-עשריות'},
+    rows34:[['חצאים מנוקדים','מכה אחת בתיבה'],['רבעים','מכה אחת בפעמה'],['שמיניות','2 בפעמה'],['טריולות','3 בפעמה'],['שש-עשריות','4 בפעמה']],
+    note34:['ב-3/4 יש שלוש פעמות בתיבה, והדגש על 1.','שמיניות: המספרים דאון, ה-& אפ. שש-עשריות: המספרים וה-& דאון, e ו-a אפ.','טריולות: היד מחליפה כיוון ברצף, לכן פעמה 2 מתחילה באפ.'],
     note68:['ב-6/8 יש שתי פעמות, וכל אחת מתחלקת לשלוש שמיניות. זו אותה תחושה כמו טריולות ב-4/4.','היד מחליפה כיוון ברצף (DUDUDU), לכן פעמה 4 נופלת על אפ. הקו התחתון מסמן אותה, כדי שלא תיבלע.'],
     ed:{heroT:'צרו את הפריטה שלכם עכשיו',heroS:'בונים פריטה בשמיניות או בשש-עשריות, שומרים ומנגנים.',
       newT:'פריטה חדשה',editT:'עריכת פריטה',namePh:'שם הפריטה (לא חובה)',
-      res:{'44':['שמיניות','שש-עשריות'],'68':['שמיניות','שש-עשריות']},
+      res:{'44':['שמיניות','שש-עשריות'],'34':['שמיניות','שש-עשריות'],'68':['שמיניות','שש-עשריות']},
       hint:'לחיצה על משבצת מוסיפה או מורידה מכה. הכיוון נקבע לפי כלל היד.',noHits:'אין בפריטה אף מכה',
       save:'שמור',update:'עדכן',cancel:'ביטול',sure:'בטוח?',
       mine:'הפריטות שלי',exp:'גיבוי',imp:'ייבוא',edit:'ערוך',del:'מחק',
@@ -539,8 +552,8 @@ const T = {
       rowLabel:n=>`פריטה ${n}`,rows:n=>n===1?'פריטה אחת':`${n} פריטות`,empty:'עוד אין פריטות בדף. בחרו פריטה מלמעלה.',
       noMine:'אין פריטות שמורות במשקל הזה',rndName:'רנדומלית',page:(a,b)=>`עמוד ${a} מתוך ${b}`,
       exp:'ייצוא PDF',open:'פתח',del:'מחק',sure:'בטוח?',deleted:'נמחק',added:'נוסף',
-      sigLocked:'אפשר לשנות משקל רק בדף ריק',div:{'44':{1:'רבעים',2:'שמיניות',3:'טריולות',4:'שש-עשריות'},'68':{3:'שמיניות',6:'שש-עשריות'}},
-      rndRes:{'44':[[2,'שמיניות'],[4,'שש-עשריות']],'68':[[3,'שמיניות'],[6,'שש-עשריות']]},footer:'StrumStorage · נוצר על ידי דין קילשטיין',
+      sigLocked:'אפשר לשנות משקל רק בדף ריק',div:{'44':{1:'רבעים',2:'שמיניות',3:'טריולות',4:'שש-עשריות'},'34':{1:'רבעים',2:'שמיניות',3:'טריולות',4:'שש-עשריות'},'68':{3:'שמיניות',6:'שש-עשריות'}},
+      rndRes:{'44':[[2,'שמיניות'],[4,'שש-עשריות']],'34':[[2,'שמיניות'],[4,'שש-עשריות']],'68':[[3,'שמיניות'],[6,'שש-עשריות']]},footer:'StrumStorage · נוצר על ידי דין קילשטיין',
       noRows:'הוסיפו לפחות פריטה אחת',failed:'הייצוא לא הצליח',
       srcs:{lib:'מחסן',mine:'שלי',rnd:'רנדומלית',new:'+ חדשה'},newRow:'חדשה',addToSheet:'הוסף לדף',up:'↑ למעלה',down:'↓ למטה',hint:'לחיצה על פריטה בדף: נגינה, הזזה או מחיקה',hintView:'לחיצה על פריטה בדף מנגנת אותה',pdf:'PDF ⤓',play:'▶ נגן',stopRow:'■ עצור',share:'שתף',viewT:'קיבלת דף · עדיין לא נשמר אצלך'},
     shr:{copied:'הקישור הועתק',gotSheet:'קיבלת דף פריטות',gotPat:'קיבלת פריטה',save:'שמור אצלי',view:'רק להציג',close:'סגור',savedSheet:'הדף נשמר אצלך',savedPat:'הפריטה נשמרה ב"הפריטות שלי"',already:'הפריטה הזו כבר שמורה אצלך',bad:'הקישור לא תקין',msgSheet:t=>`דף פריטות: ${t}`,msgPat:t=>`פריטה: ${t}`},
@@ -552,15 +565,18 @@ const T = {
     tap:'Tap',play:'Play',stop:'Stop',toDark:'Dark mode',toLight:'Light mode',
     listen:'Playing',tapToListen:'Tap to hear',
     lvl:'Level',all:'All',count:n=>`${n} patterns`,
-    levels44:{1:'Eighths, a strum on every beat',2:'Syncopation, triplets and shuffle',3:'Sixteenths'},
-    levels68:{1:'Eighths, a strum in every group',2:'Syncopated eighths',3:'Sixteenths'},
+    levels44:{1:'Long notes and simple eighths',2:'Syncopation, triplets and shuffle',3:'Sixteenths'},
+    levels68:{1:'Long notes and simple eighths',2:'Syncopated eighths',3:'Sixteenths'},
     rows44:[['Whole notes','1 per bar'],['Half notes','1 every 2 beats'],['Quarters','1 per beat'],['Eighths','2 per beat'],['Triplets','3 per beat'],['Sixteenths','4 per beat']],
     rows68:[['Pulses','dotted quarter · 2 per bar'],['Eighths','3 per pulse'],['Sixteenths','6 per pulse']],
     note44:['The beat stays the same. Only the number of strums inside it grows.','Eighths: numbers down, & up. Sixteenths: numbers and & down, e and a up.','Triplets: the hand keeps alternating, so every second beat starts with an up.'],
+    levels34:{1:'Long notes and simple eighths',2:'Syncopation, triplets and shuffle',3:'Sixteenths'},
+    rows34:[['Dotted halves','1 per bar'],['Quarters','1 per beat'],['Eighths','2 per beat'],['Triplets','3 per beat'],['Sixteenths','4 per beat']],
+    note34:['3/4 has three beats per bar, with the accent on 1.','Eighths: numbers down, & up. Sixteenths: numbers and & down, e and a up.','Triplets: the hand keeps alternating, so beat 2 starts with an up.'],
     note68:['6/8 has two pulses, each split into three eighths. Same feel as triplets in 4/4.','The hand alternates continuously (DUDUDU), so beat 4 lands on an up. The underline marks it so it does not get lost.'],
     ed:{heroT:'Create your own pattern now',heroS:'Build a pattern in eighths or sixteenths, save it and play it.',
       newT:'New pattern',editT:'Edit pattern',namePh:'Pattern name (optional)',
-      res:{'44':['Eighths','Sixteenths'],'68':['Eighths','Sixteenths']},
+      res:{'44':['Eighths','Sixteenths'],'34':['Eighths','Sixteenths'],'68':['Eighths','Sixteenths']},
       hint:'Tap a cell to add or remove a strum. Direction follows the hand rule.',noHits:'The pattern has no strums',
       save:'Save',update:'Update',cancel:'Cancel',sure:'Sure?',
       mine:'My patterns',exp:'Backup',imp:'Import',edit:'Edit',del:'Delete',
@@ -582,20 +598,22 @@ const T = {
       rowLabel:n=>`Pattern ${n}`,rows:n=>n===1?'1 pattern':`${n} patterns`,empty:'No patterns on this sheet yet. Pick one above.',
       noMine:'No saved patterns in this meter',rndName:'Random',page:(a,b)=>`Page ${a} of ${b}`,
       exp:'Export PDF',open:'Open',del:'Delete',sure:'Sure?',deleted:'Deleted',added:'Added',
-      sigLocked:'The meter can change only on an empty sheet',div:{'44':{1:'Quarters',2:'Eighths',3:'Triplets',4:'Sixteenths'},'68':{3:'Eighths',6:'Sixteenths'}},
-      rndRes:{'44':[[2,'Eighths'],[4,'Sixteenths']],'68':[[3,'Eighths'],[6,'Sixteenths']]},footer:'StrumStorage · by Dean Kilshtein',
+      sigLocked:'The meter can change only on an empty sheet',div:{'44':{1:'Quarters',2:'Eighths',3:'Triplets',4:'Sixteenths'},'34':{1:'Quarters',2:'Eighths',3:'Triplets',4:'Sixteenths'},'68':{3:'Eighths',6:'Sixteenths'}},
+      rndRes:{'44':[[2,'Eighths'],[4,'Sixteenths']],'34':[[2,'Eighths'],[4,'Sixteenths']],'68':[[3,'Eighths'],[6,'Sixteenths']]},footer:'StrumStorage · by Dean Kilstein',
       noRows:'Add at least one pattern',failed:'Export failed',
       srcs:{lib:'Library',mine:'Mine',rnd:'Random',new:'+ New'},newRow:'New',addToSheet:'Add to sheet',up:'↑ Up',down:'↓ Down',hint:'Tap a pattern on the page to play, move or delete it',hintView:'Tap a pattern on the page to play it',pdf:'PDF ⤓',play:'▶ Play',stopRow:'■ Stop',share:'Share',viewT:'You got a sheet · not saved yet'},
     shr:{copied:'Link copied',gotSheet:'You got a pattern sheet',gotPat:'You got a pattern',save:'Save to my app',view:'Just view',close:'Close',savedSheet:'Sheet saved',savedPat:'Saved to "My patterns"',already:'You already have this pattern',bad:'Invalid link',msgSheet:t=>`Pattern sheet: ${t}`,msgPat:t=>`Pattern: ${t}`},
     soonEd:['Editor coming','Building your own pattern arrives in the next version.'],
-    credit:'Created by Dean Kilshtein'}
+    credit:'Created by Dean Kilstein'}
 };
 
 /* unit = ticks per BPM unit (quarter in 4/4, eighth in 6/8); strong = ticks with an accented click */
 const ROWS = {
   '44':{beats:4,tpb:12,unit:12,clickEvery:12,strong:[0],rows:[{n:1,c:'c-q',hit:[0]},{n:1,c:'c-q',hit:[0,2]},{n:1,c:'c-q'},{n:2,c:'c-e'},{n:3,c:'c-t'},{n:4,c:'c-s'}]},
+  '34':{beats:3,tpb:12,unit:12,clickEvery:12,strong:[0],rows:[{n:1,c:'c-q',hit:[0]},{n:1,c:'c-q'},{n:2,c:'c-e'},{n:3,c:'c-t'},{n:4,c:'c-s'}]},
   '68':{beats:2,tpb:6,unit:2,clickEvery:2,strong:[0,6],rows:[{n:1,c:'c-q'},{n:3,c:'c-e'},{n:6,c:'c-s'}]}
 };
+const SIGL={'44':'4/4','34':'3/4','68':'6/8'};
 
 /* Pattern library. s: D = down, U = up, - = rest, > = accent on the next strum.
    res = cells per beat (6/8: 3 eighths per pulse). ghost = show the hand motion on rests. */
@@ -648,7 +666,32 @@ const PATS_SRC = [
   [46,'68',3,6,'DUD-D- DUD-D-',1,'שש-עשריות ואז שמיניות','Sixteenths, then eighths'],
   [47,'68',3,6,'D-D-DU D-D-DU',1,'שש-עשריות על 3 ו-6','Sixteenths on 3 and 6'],
   [48,'68',3,6,'D-DUD- D-DUD-',1,'שש-עשריות באמצע','Sixteenths in the middle'],
-  [49,'68',3,6,'DUD-DU DUD-DU',1,'שש-עשריות מסביב','Sixteenths around']
+  [49,'68',3,6,'DUD-DU DUD-DU',1,'שש-עשריות מסביב','Sixteenths around'],
+  /* v1.41: 3/4 */
+  [50,'34',1,2,'D- D- D-',1,'רבעים','Quarters'],
+  [51,'34',1,2,'DU DU DU',1,'שמיניות רציפות','Steady eighths'],
+  [52,'34',1,2,'D- DU DU',1,'רבע ואז שמיניות','Quarter, then eighths'],
+  [53,'34',1,2,'D- DU D-',1,'שמיניות על 2','Eighths on 2'],
+  [54,'34',1,2,'D- D- DU',1,'שמיניות על 3','Eighths on 3'],
+  [55,'34',1,2,'DU D- D-',1,'שמיניות על 1','Eighths on 1'],
+  [56,'34',1,2,'DU DU D-',1,'שמיניות על 1 ו-2','Eighths on 1 and 2'],
+  [57,'34',1,2,'DU D- DU',1,'שמיניות על 1 ו-3','Eighths on 1 and 3'],
+  [58,'34',2,2,'D- -U DU',1,'אפ על ה-& של 2 ושמיניות על 3','Up on the "&" of 2, eighths on 3'],
+  [59,'34',2,2,'D- DU -U',1,'שמיניות על 2 ואפ על ה-& של 3','Eighths on 2, up on the "&" of 3'],
+  [60,'34',2,2,'DU -U DU',1,'סינקופה בתחילה ושמיניות בסוף','Syncopation first, eighths last'],
+  [61,'34',2,2,'D- -U -U',1,'אפים על ה-& של 2 ו-3','Ups on the "&" of 2 and 3'],
+  [62,'34',2,3,'DUD UDU DUD',1,'טריולות רציפות','Steady triplets'],
+  [63,'34',2,3,'D-U D-U D-U',0,'שאפל','Shuffle'],
+  [64,'34',3,4,'DUDU DUDU DUDU',1,'שש-עשריות רציפות','Steady sixteenths'],
+  [65,'34',3,4,'D--U D--U D--U',1,'על המספר ועל ה-a','On the number and the "a"'],
+  /* v1.42: long notes for beginners and common patterns from the research */
+  [66,'44',1,2,'D- -- -- --',1,'מכה אחת בתיבה','One strum per bar'],
+  [67,'44',1,2,'D- -- D- --',1,'מכות על 1 ו-3','Strums on 1 and 3'],
+  [68,'44',1,2,'D- D- D- D-',1,'רבעים','Quarters'],
+  [69,'44',2,2,'DU DU -U DU',1,'דילוג על הדאון של 3','Skipping the down on 3'],
+  [70,'34',1,2,'D- -- --',1,'מכה אחת בתיבה','One strum per bar'],
+  [71,'68',1,3,'D-- ---',1,'מכה אחת בתיבה','One strum per bar'],
+  [72,'68',1,3,'D-- U--',1,'מכות על \u20661·4\u2069','Hits on 1·4']
 ];
 function parsePat(s){
   const out=[]; let acc=false;
@@ -661,9 +704,12 @@ function parsePat(s){
 }
 const PATS = PATS_SRC.map(([id,m,lv,res,s,ghost,he,en])=>({id,m,lv,res,ghost:!!ghost,n:[he,en],cells:parsePat(s)}));
 const PAT_BY_ID = {}; PATS.forEach(p=>PAT_BY_ID[p.id]=p);
+/* v1.42: shown by level, and inside level 1 the long notes come first (the easiest to start with) */
+const PAT_FIRST={66:1,67:2,68:3,70:1,71:1,72:2};
+PATS.sort((a,b)=>a.lv-b.lv||(PAT_FIRST[a.id]||9)-(PAT_FIRST[b.id]||9)||a.id-b.id);
 
 function cellInfo(sig,n,b,i){
-  if(sig==='44'){
+  if(sig!=='68'){
     const idx=b*n+i;
     const dir = n===1?'D': n===3?(idx%2?'U':'D') : (i%2?'U':'D');
     const ct = i===0?String(b+1): n===2?'&': n===3?(i===1?'tri':'let'): ['','e','&','a'][i];
@@ -675,11 +721,11 @@ function cellInfo(sig,n,b,i){
   return {dir:i%2?'U':'D',ct:i%2?'&':String(e+1)};
 }
 
-const S = {lang:'he',sig:'44',bpms:{44:80,68:160},active:3,tab:'compare',theme:null,level:0,pat:4,mine:[],ed:null,minePat:null,sheets:[],shOpen:null};
+const S = {lang:'he',sig:'44',bpms:{44:80,34:90,68:160},active:3,tab:'compare',theme:null,level:0,pat:4,mine:[],ed:null,minePat:null,sheets:[],shOpen:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('strumstorage.v1')||'{}'));}catch(e){}
 S.tab='library'; S.shOpen=null; /* the app always opens on the pattern storage */
-S.bpms=Object.assign({44:80,68:160},S.bpms||{});
-if(S.sig!=='44'&&S.sig!=='68') S.sig='44';
+S.bpms=Object.assign({44:80,34:90,68:160},S.bpms||{});
+if(!ROWS[S.sig]) S.sig='44';
 if(!S.theme) S.theme=document.documentElement.dataset.theme||'light';
 if(!Array.isArray(S.mine)) S.mine=[];
 function save(){try{localStorage.setItem('strumstorage.v1',JSON.stringify(S));}catch(e){}}
@@ -727,7 +773,7 @@ function renderText(){
   top.hidden=S.tab==='sheets';
   $('chips').hidden=S.tab!=='compare';
   $('tapBtn').textContent=t.tap;
-  $('note').innerHTML=(S.sig==='44'?t.note44:t.note68).map(p=>`<p>${p}</p>`).join('');
+  $('note').innerHTML=t['note'+S.sig].map(p=>`<p>${p}</p>`).join('');
   $('credit').textContent=t.credit;
   document.querySelectorAll('#sigSeg button').forEach(b=>b.classList.toggle('on',b.dataset.sig===S.sig));
   setPlayIcon();
@@ -756,13 +802,13 @@ function setPlayIcon(){
 }
 
 function renderChips(){
-  const t=T[S.lang], names=S.sig==='44'?t.rows44:t.rows68, cfg=ROWS[S.sig];
+  const t=T[S.lang], names=t['rows'+S.sig], cfg=ROWS[S.sig];
   $('chips').innerHTML=cfg.rows.map((r,ri)=>`<button class="chip ${r.c}${ri===S.active?' on':''}" data-ri="${ri}">${names[ri][0]}</button>`).join('');
   $('chips').querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setActive(+b.dataset.ri)));
 }
 
 function renderRows(){
-  const t=T[S.lang], cfg=ROWS[S.sig], names=S.sig==='44'?t.rows44:t.rows68;
+  const t=T[S.lang], cfg=ROWS[S.sig], names=t['rows'+S.sig];
   if(S.active>=cfg.rows.length) S.active=0;
   const wrap=$('rows'); wrap.innerHTML=''; rowEls=[];
   cfg.rows.forEach((r,ri)=>{
@@ -794,15 +840,15 @@ function setActive(ri){
 
 /* ---------- library ---------- */
 function patCard(p){
-  const t=T[S.lang], lv=S.sig==='44'?t.levels44:t.levels68;
+  const t=T[S.lang], lv=t['levels'+S.sig];
   const cls=p.m==='68'?(p.res===6?'c-s':'c-e'):({1:'c-q',2:'c-e',3:'c-t',4:'c-s'})[p.res];
-  const beats=p.m==='44'?4:2;
+  const beats=ROWS[p.m].beats;
   let g='';
   for(let b=0;b<beats;b++){
     g+='<div class="pbeat">';
     for(let i=0;i<p.res;i++){
-      const idx=b*p.res+i, c=p.cells[idx], ct=cellInfo(p.m,p.res,b,i).ct;
-      const dir=c.h||(idx%2?'U':'D');
+      const idx=b*p.res+i, c=p.cells[idx], ci=cellInfo(p.m,p.res,b,i), ct=ci.ct;
+      const dir=c.h||ci.dir;
       g+=`<div class="pc ${c.h?'h':'r'}${i===0?' b':''}${(!c.h&&!p.ghost)?' ng':''}"><span class="ar">${dir==='D'?'↓':'↑'}</span><span class="ct">${ct}</span></div>`;
     }
     g+='</div>';
@@ -819,7 +865,7 @@ function renderLibrary(){
   const t=T[S.lang], levels=[...new Set(PATS.filter(p=>p.m===S.sig).map(p=>p.lv))];
   $('lvrow').innerHTML=`<span class="lvlab">${t.lvl}</span>`+[...levels,0].map(n=>`<button class="lvchip${S.level===n?' on':''}" data-lv="${n}">${n===0?t.all:n}</button>`).join('');
   $('lvrow').querySelectorAll('.lvchip').forEach(b=>b.addEventListener('click',()=>{S.level=+b.dataset.lv;normalizeLibrary();save();renderLibrary();}));
-  const list=visiblePats(), lv=S.sig==='44'?t.levels44:t.levels68;
+  const list=visiblePats(), lv=t['levels'+S.sig];
   $('lvdesc').textContent=(S.level?lv[S.level]+' · ':'')+t.count(list.length);
   const wrap=$('plist'); wrap.innerHTML=''; libEls={}; libNow=null;
   list.forEach(p=>{
@@ -840,8 +886,8 @@ function selectPat(id){
 
 /* ---------- editor ---------- */
 /* for now: eighths and sixteenths only, no accents, beat 1 is always a down */
-const RES_OPTS={'44':[2,4],'68':[3,6]};
-const BEATS={'44':4,'68':2};
+const RES_OPTS={'44':[2,4],'34':[2,4],'68':[3,6]};
+const BEATS={'44':4,'34':3,'68':2};
 function resClass(m,res){return m==='68'?(res===6?'c-s':'c-e'):({1:'c-q',2:'c-e',3:'c-t',4:'c-s'})[res];}
 function autoDir(idx){return idx%2?'U':'D';}
 function freshCells(m,res){const c=Array.from({length:BEATS[m]*res},()=>({h:null}));c[0].h='D';return c;}
@@ -851,9 +897,9 @@ function patStr(m,res,cells){
   return out.join(' ');
 }
 function normStr(s){return s.replace(/[\s>]/g,'');}
-function validMine(p){return p&&(p.m==='44'||p.m==='68')&&RES_OPTS[p.m].includes(+p.res)&&typeof p.s==='string'&&parsePat(p.s).length===BEATS[p.m]*p.res;}
+function validMine(p){return p&&!!BEATS[p.m]&&RES_OPTS[p.m].includes(+p.res)&&typeof p.s==='string'&&parsePat(p.s).length===BEATS[p.m]*p.res;}
 S.mine=S.mine.filter(validMine).map(p=>Object.assign(p,{s:p.s.replace(/>/g,'')}));
-S.ed={open:false,editId:null,name:'',res:{'44':2,'68':3},cells:{}};
+S.ed={open:false,editId:null,name:'',res:{'44':2,'34':2,'68':3},cells:{}};
 let edCellEls=[], edNow=null, mineEls={};
 function draftPat(){const m=S.sig,res=S.ed.res[m];return {m,res,cells:S.ed.cells[m]};}
 function minePat(){const p=S.mine.find(x=>x.id===S.minePat&&x.m===S.sig);return p?{m:p.m,res:+p.res,cells:parsePat(p.s)}:null;}
@@ -947,7 +993,7 @@ function mineCard(p,k){
     for(let i=0;i<res;i++){const idx=b*res+i,c=cells[idx];g+=`<div class="pc ${c.h?'h':'r'}${i===0?' b':''}"><span class="ar">${autoDir(idx)==='D'?'↓':'↑'}</span><span class="ct">${cellInfo(p.m,res,b,i).ct}</span></div>`;}
     g+='</div>';
   }
-  const sub=`${p.m==='44'?'4/4':'6/8'} · ${e.res[p.m][RES_OPTS[p.m].indexOf(res)]}`;
+  const sub=`${SIGL[p.m]} · ${e.res[p.m][RES_OPTS[p.m].indexOf(res)]}`;
   const el=document.createElement('div');
   el.className=`pcard ${cls}`+(p.id===S.minePat?' sel':'');
   el.innerHTML=`<div class="phead"><div class="pnum">${k}</div><div class="pname"><b></b><span>${sub}</span></div><div class="pact"><button data-a="edit">${e.edit}</button><button data-a="share" aria-label="${T[S.lang].sh.share}">${ICON_SHARE}</button><button data-a="del">${e.del}</button></div><button class="pplay" aria-label="${T[S.lang].play}">${ICON_PLAY}</button></div><div class="pgrid${res===4?' r4':''}${res===6?' r6':''}" style="--nb:${beats}">${g}</div>`;
@@ -995,7 +1041,7 @@ function saveDraft(){
   toast(lib?e.inLib(lib.id):(cur?e.updated:e.saved));
 }
 async function exportMine(){
-  const json=JSON.stringify({app:'StrumStorage',v:2,patterns:S.mine},null,2), fname='strumstorage-patterns.json';
+  const json=JSON.stringify({app:'StrumStorage',v:3,patterns:S.mine,sheets:S.sheets},null,2), fname='strumstorage-backup.json';
   try{
     const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;
     if(dl){try{await dl.save({filename:fname,data:json});}catch(x){}return;}
@@ -1011,8 +1057,8 @@ function importMine(file){
   const e=T[S.lang].ed, r=new FileReader();
   r.onload=()=>{
     try{
-      const data=JSON.parse(r.result), arr=Array.isArray(data)?data:data.patterns;
-      if(!Array.isArray(arr)) throw 0;
+      const data=JSON.parse(r.result), arr=Array.isArray(data)?data:(data.patterns||[]);
+      if(!Array.isArray(arr)||(!Array.isArray(data)&&!data.patterns&&!data.sheets)) throw 0;
       let n=0;
       arr.forEach(p=>{
         if(!validMine(p)) return;
@@ -1021,7 +1067,18 @@ function importMine(file){
         S.mine.push({id:'m'+Date.now().toString(36)+n,m:p.m,res:+p.res,s,name:String(p.name||e.untitled).slice(0,40)});
         n++;
       });
-      save(); renderEditor(); toast(e.imported(n));
+      /* v1.40: the backup also carries the sheets; a sheet already here (same title and rows) is skipped */
+      let ns=0;
+      if(!Array.isArray(data)&&Array.isArray(data.sheets)) data.sheets.forEach(sh=>{
+        if(!sh||!BEATS[sh.m]||!Array.isArray(sh.rows)) return;
+        const rows=sh.rows.filter(x=>x&&okRow(sh.m,+x.res,String(x.s||'').replace(/>/g,'')||'')).map(x=>({...x,res:+x.res})).slice(0,60);
+        if(!rows.length) return;
+        const key=JSON.stringify([sh.title,rows.map(x=>x.s)]);
+        if(S.sheets.some(o=>JSON.stringify([o.title,(o.rows||[]).map(x=>x.s)])===key)) return;
+        S.sheets.push({...sh,rows,id:'s'+Date.now().toString(36)+ns}); ns++;
+      });
+      save(); renderEditor(); if(ns&&typeof renderSheets==='function') renderSheets();
+      toast(e.imported(n)+(ns?(S.lang==='he'?` · ${ns} דפים`:` · ${ns} sheets`):''));
     }catch(x){toast(e.badFile);}
   };
   r.readAsText(file);
@@ -1050,7 +1107,7 @@ function renderSheets(){
     const L=$('shList'); L.innerHTML='';
     S.sheets.forEach(x=>{
       const wrap=document.createElement('div'); wrap.className='swipe';
-      wrap.innerHTML=`<button class="swdel">${t.del}</button><div class="shcard"><div class="shname"><b></b><span>${x.m==='44'?'4/4':'6/8'} · ${t.rows(x.rows.length)}</span></div><span class="chev">‹</span></div>`;
+      wrap.innerHTML=`<button class="swdel">${t.del}</button><div class="shcard"><div class="shname"><b></b><span>${SIGL[x.m]} · ${t.rows(x.rows.length)}</span></div><span class="chev">‹</span></div>`;
       const el=wrap.querySelector('.shcard'); el.querySelector('b').textContent=x.title;
       let x0=null,y0=0,dx=0,drag=false;
       const setOpen=o=>{document.querySelectorAll('.swipe.open').forEach(w=>{if(w!==wrap)w.classList.remove('open');});wrap.classList.toggle('open',o);el.style.transform='';};
@@ -1171,7 +1228,7 @@ function sheetLayout(sh){
   const t=T[S.lang].sh, items=[];
   let prev=null;
   sh.rows.forEach((r,k)=>{
-    if(sh.ref&&r.res!==prev){const n=BEATS[sh.m]*r.res;items.push({res:r.res,s:patStr(sh.m,r.res,Array.from({length:n},(_,j)=>({h:autoDir(j)}))),label:t.div[sh.m][r.res],ref:true});}
+    if(sh.ref&&r.res!==prev){const n=BEATS[sh.m]*r.res;items.push({res:r.res,s:patStr(sh.m,r.res,Array.from({length:n},(_,j)=>({h:cellInfo(sh.m,r.res,Math.floor(j/r.res),j%r.res).dir}))),label:t.div[sh.m][r.res],ref:true});}
     prev=r.res;
     items.push({res:r.res,s:r.s,label:sh.names?r.name:t.rowLabel(k+1),num:k+1});
   });
@@ -1205,11 +1262,11 @@ function drawPage(sh,items,pi,pn,cv,styleOverride){
   if(st==='bold'){
     g.fillStyle='#534AB7'; g.fillRect(0,0,PW,200);
     g.fillStyle='#fff'; g.font=`700 58px ${font}`; g.fillText(sh.title||t.newName,PW/2,118);
-    g.font=`400 30px ${font}`; g.fillStyle='#CECBF6'; g.fillText(sh.m==='44'?'4/4':'6/8',PW/2,166);
+    g.font=`400 30px ${font}`; g.fillStyle='#CECBF6'; g.fillText(SIGL[sh.m],PW/2,166);
   }else{
     g.fillStyle=ink; g.font=`700 56px ${font}`; g.fillText(sh.title||t.newName,PW/2,140);
     if(st==='paper'){const w=Math.min(PW-200,g.measureText(sh.title||t.newName).width+60);g.strokeStyle='#C9A86A';g.lineWidth=3;g.beginPath();g.moveTo(PW/2-w/2,160);g.lineTo(PW/2+w/2,160);g.stroke();}
-    g.font=`400 30px ${font}`; g.fillStyle=soft; g.fillText(sh.m==='44'?'4/4':'6/8',PW/2,st==='paper'?205:190);
+    g.font=`400 30px ${font}`; g.fillStyle=soft; g.fillText(SIGL[sh.m],PW/2,st==='paper'?205:190);
   }
   const M=56, labW=combo?185:(st==='cards'||st==='bold'?210:190), gx0=rtl?M:M+labW, gx1=rtl?PW-M-labW:PW-M, beats=BEATS[sh.m];
   let y=TOP_Y, first=true;
@@ -1312,7 +1369,7 @@ function newSheet(){
 }
 
 /* ---------- practice ---------- */
-const PR_DEF={src:{lib:true,sheet:false,rnd:false,mine:false},lvs:[1],sheetId:null,rndRes:{'44':[2],'68':[3]},every:4,mode:'rounds',rounds:3,minutes:10,ramp:false,step:5,cap:120,chOn:false,chText:'',chRate:1,shuffle:false};
+const PR_DEF={src:{lib:true,sheet:false,rnd:false,mine:false},lvs:[1],sheetId:null,rndRes:{'44':[2],'34':[2],'68':[3]},every:4,mode:'rounds',rounds:3,minutes:10,ramp:false,step:5,cap:120,chOn:false,chText:'',chRate:1,shuffle:false};
 S.pr=Object.assign(JSON.parse(JSON.stringify(PR_DEF)),S.pr||{});
 if(S.pr.chText==='G D Em C') S.pr.chText='';
 if(!S.pr.shufV2){S.pr.shuffle=false;S.pr.shufV2=true;}
@@ -1588,7 +1645,7 @@ function scheduler(){
         }
       });
       const an=cfg.rows[S.active]?cfg.rows[S.active].n:1; /* long values keep the click */
-      clickOn=S.sig==='44'?an<=2:an<=3;
+      clickOn=S.sig!=='68'?an<=2:an<=3;
     }
     if(clickOn && tick%cfg.clickEvery===0) click(nextTime,cfg.strong.includes(tick));
     nextTime+=60/curBpm()/cfg.unit;
@@ -1663,7 +1720,7 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
 document.querySelectorAll('#sigSeg button').forEach(b=>b.addEventListener('click',()=>{
   if(S.sig===b.dataset.sig) return;
   const was=playing; if(was) stop();
-  S.sig=b.dataset.sig; S.active=S.sig==='44'?3:1; normalizeLibrary(); save();
+  S.sig=b.dataset.sig; S.active=({'44':3,'34':2,'68':1})[S.sig]; normalizeLibrary(); save();
   setBpm(curBpm()); renderText(); renderRows(); renderLibrary(); renderEditor();
   if(was&&S.tab!=='practice') start();
 }));
@@ -1725,14 +1782,14 @@ async function shareLink(url,title,text){
 }
 function shareSheet(sh){
   if(!sh.rows.length){toast(T[S.lang].sh.noRows);return;}
-  const d={t:sh.title,m:sh.m,f:sh.ref?1:0,r:sh.rows.map(x=>[x.res,x.s.replace(/>/g,''),x.name])};
+  const d={t:sh.title,m:sh.m,f:sh.ref?1:0,b:S.bpms[sh.m],r:sh.rows.map(x=>[x.res,x.s.replace(/>/g,''),x.name])};
   shareLink(baseUrl()+'#s='+b64e(d),sh.title,T[S.lang].shr.msgSheet(sh.title));
 }
 function sharePat(p){
-  const d={n:p.name,m:p.m,r:+p.res,s:p.s};
+  const d={n:p.name,m:p.m,r:+p.res,s:p.s,b:S.bpms[p.m]};
   shareLink(baseUrl()+'#p='+b64e(d),p.name,T[S.lang].shr.msgPat(p.name));
 }
-const RES_OK={'44':[1,2,3,4],'68':[3,6]};
+const RES_OK={'44':[1,2,3,4],'34':[1,2,3,4],'68':[3,6]};
 function okRow(m,res,s){return !!RES_OK[m]&&RES_OK[m].includes(res)&&typeof s==='string'&&/^[DU\- ]+$/.test(s)&&parsePat(s).length===BEATS[m]*res;}
 function readHash(){
   const h=location.hash; if(!/^#[sp]=/.test(h)) return null;
@@ -1743,13 +1800,15 @@ function readHash(){
       const m=String(d.m); if(!Array.isArray(d.r)) throw 0;
       const rows=d.r.map(x=>({res:+x[0],s:String(x[1]),name:String(x[2]||'').slice(0,40)})).filter(x=>okRow(m,x.res,x.s)).slice(0,60);
       if(!rows.length) throw 0;
-      return {kind:'s',sheet:{id:'view',title:String(d.t||T[S.lang].sh.newName).slice(0,50),m,ref:!!d.f,names:false,rows}};
+      return {kind:'s',bpm:+d.b||0,sheet:{id:'view',title:String(d.t||T[S.lang].sh.newName).slice(0,50),m,ref:!!d.f,names:false,rows}};
     }
     const m=String(d.m), res=+d.r, s=String(d.s);
     if(!RES_OPTS[m]||!RES_OPTS[m].includes(res)||!okRow(m,res,s)) throw 0;
-    return {kind:'p',pat:{m,res,s,name:String(d.n||T[S.lang].ed.untitled).slice(0,40)}};
+    return {kind:'p',pat:{m,res,s,bpm:+d.b||0,name:String(d.n||T[S.lang].ed.untitled).slice(0,40)}};
   }catch(e){return {kind:'bad'};}
 }
+/* v1.40: a shared link opens at the sender's tempo (the metronome is ready) */
+function applyBpm(m,b){b=Math.max(40,Math.min(200,Math.round(+b)));if(!b)return;S.bpms[m]=b;if(S.sig===m)setBpm(b);else save();}
 function closeRecv(){if(playing)stop();rcvPat=null;rcvNow=null;$('rcv').hidden=true;$('rcvBox').innerHTML='';}
 function goTab(k){if(S.tab===k) return; if(playing) stop(); S.tab=k; if(k==='library'){S.level=1;normalizeLibrary();renderLibrary();} save(); renderText();}
 function saveRecvSheet(sh){
@@ -1763,19 +1822,21 @@ function showRecv(got){
   if(playing) stop();
   if(got.kind==='s'){
     const sh=got.sheet, t=T[S.lang].sh;
+    if(got.bpm) applyBpm(sh.m,got.bpm);
     box.innerHTML=`<h3>${r.gotSheet}</h3><div class="sub"></div><div class="rcvlist">${sh.rows.map((x,k)=>`<div class="rcvrow"><i>${k+1}</i><code>${arrowsOf(x.s)}</code></div>`).join('')}</div>
       <div class="col"><button class="btn pri" id="rcvSave">${r.save}</button><button class="btn" id="rcvView">${r.view}</button></div>`;
-    box.querySelector('.sub').textContent=`"${sh.title}" · ${sh.m==='44'?'4/4':'6/8'} · ${t.rows(sh.rows.length)}`;
+    box.querySelector('.sub').textContent=`"${sh.title}" · ${SIGL[sh.m]} · ${t.rows(sh.rows.length)}`;
     $('rcvSave').addEventListener('click',()=>{closeRecv();saveRecvSheet(sh);});
     $('rcvView').addEventListener('click',()=>{closeRecv();shView=sh;S.shOpen=null;shPage=0;goTab('sheets');renderSheets();window.scrollTo({top:0});});
   }else{
     const p=got.pat, e=T[S.lang].ed;
     if(S.sig!==p.m){S.sig=p.m;normalizeLibrary();save();setBpm(curBpm());renderText();renderRows();renderLibrary();renderEditor();}
+    if(p.bpm) applyBpm(p.m,p.bpm);
     const cells=parsePat(p.s);
     const card=patCard({id:'',m:p.m,lv:0,res:p.res,ghost:false,n:[p.name,p.name],cells}).el;
     card.classList.remove('sel'); card.querySelector('.pnum').remove(); card.querySelector('.dots').remove();
     card.querySelector('.pname b').textContent=p.name;
-    card.querySelector('.pname span').textContent=`${p.m==='44'?'4/4':'6/8'} · ${e.res[p.m][RES_OPTS[p.m].indexOf(p.res)]}`;
+    card.querySelector('.pname span').textContent=`${SIGL[p.m]} · ${e.res[p.m][RES_OPTS[p.m].indexOf(p.res)]}`;
     const fresh=card.cloneNode(true);
     box.innerHTML=`<h3>${r.gotPat}</h3><div id="rcvCard"></div><div class="col"><button class="btn pri" id="rcvSave">${r.save}</button><button class="btn" id="rcvView">${r.close}</button></div>`;
     $('rcvCard').appendChild(fresh);
@@ -1797,6 +1858,10 @@ window.addEventListener('hashchange',()=>{const g=readHash();if(g)showRecv(g);})
 if(S.shOpen&&!S.sheets.some(x=>x.id===S.shOpen)) S.shOpen=null;
 renderText(); renderRows(); renderLibrary(); renderEditor(); renderSheets(); setBpm(curBpm());
 {const g=readHash(); if(g) showRecv(g);}
+</script>
+<script>
+/* v1.40: works offline after the first visit (not inside claude.ai, where service workers are not available) */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host)){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 </script>
 </body>
 </html>
