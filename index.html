@@ -397,6 +397,15 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
 .switch::before{content:"";position:absolute;inset:-7px -2px}/* the switch keeps its look, the touch area grows to 44px */
 @media (max-width:420px){.pact button{min-width:44px}}
 .prsrc.on .ck,.prsrc .opts button.on{background:var(--pkd);border-color:var(--pkd)}/* white text readable on the selected chips */
+
+/* v1.45 student mode (?student=1): patterns, practice and sheets only; compare on a side button */
+#stuCmp{display:none}
+.stu .tab[data-tab=editor],.stu .tab[data-tab=compare]{display:none}
+.stu #stuCmp{display:flex;align-items:center;justify-content:center;position:fixed;top:42%;inset-inline-end:0;z-index:31;min-height:120px;min-width:44px;padding:10px 6px;writing-mode:vertical-rl;font:inherit;font-weight:800;color:#fff;background:var(--acc,#5448b8);border:0;border-radius:14px 0 0 14px;box-shadow:0 3px 10px #0004;cursor:pointer}
+html[dir=rtl].stu #stuCmp{border-radius:0 14px 14px 0}
+.stu #rcvSave{display:none}
+.stu #rcvBox{max-width:620px}
+.stu #rcvCard{zoom:1.12}
 </style>
 </head>
 <body>
@@ -411,7 +420,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.44</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.45</span></div>
       </div>
     </div>
   </header>
@@ -1863,6 +1872,17 @@ function showRecv(got){
 $('rcv').addEventListener('click',e=>{if(e.target===$('rcv'))closeRecv();});
 window.addEventListener('hashchange',()=>{const g=readHash();if(g)showRecv(g);});
 
+/* v1.45 student mode (?student=1) */
+const STU=new URLSearchParams(location.search).has('student');
+if(STU){
+  document.documentElement.classList.add('stu');
+  if(S.tab==='editor'||S.tab==='compare')S.tab='library';
+  const cb=document.createElement('button');cb.id='stuCmp';cb.type='button';document.body.appendChild(cb);
+  const lbl=()=>{const t=T[S.lang].tabs;cb.textContent=S.tab==='compare'?t.library:t.compare};
+  cb.addEventListener('click',()=>{goTab(S.tab==='compare'?'library':'compare');lbl()});
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTimeout(lbl,0)));
+  setTimeout(lbl,0);
+}
 if(S.shOpen&&!S.sheets.some(x=>x.id===S.shOpen)) S.shOpen=null;
 renderText(); renderRows(); renderLibrary(); renderEditor(); renderSheets(); setBpm(curBpm());
 {const g=readHash(); if(g) showRecv(g);}
