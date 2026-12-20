@@ -411,7 +411,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.43</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.44</span></div>
       </div>
     </div>
   </header>
@@ -730,12 +730,13 @@ function cellInfo(sig,n,b,i){
 
 const S = {lang:'he',sig:'44',bpms:{44:80,34:90,68:160},active:3,tab:'compare',theme:null,level:0,pat:4,mine:[],ed:null,minePat:null,sheets:[],shOpen:null};
 try{Object.assign(S,JSON.parse(localStorage.getItem('strumstorage.v1')||'{}'));}catch(e){}
+const LANG_Q=(()=>{const q=new URLSearchParams(location.search).get('lang');return q==='he'||q==='en'?q:null})(),LANG_KEPT=S.lang;if(LANG_Q)S.lang=LANG_Q; // v1.44: the student page sets the language; it is not saved
 S.tab='library'; S.shOpen=null; /* the app always opens on the pattern storage */
 S.bpms=Object.assign({44:80,34:90,68:160},S.bpms||{});
 if(!ROWS[S.sig]) S.sig='44';
 if(!S.theme) S.theme=document.documentElement.dataset.theme||'light';
 if(!Array.isArray(S.mine)) S.mine=[];
-function save(){try{localStorage.setItem('strumstorage.v1',JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem('strumstorage.v1',JSON.stringify(LANG_Q?{...S,lang:LANG_KEPT}:S));}catch(e){}}
 
 const $=id=>document.getElementById(id);
 let rowEls=[], libEls={}, libNow=null;
