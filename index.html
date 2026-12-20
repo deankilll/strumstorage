@@ -745,7 +745,8 @@ S.bpms=Object.assign({44:80,34:90,68:160},S.bpms||{});
 if(!ROWS[S.sig]) S.sig='44';
 if(!S.theme) S.theme=document.documentElement.dataset.theme||'light';
 if(!Array.isArray(S.mine)) S.mine=[];
-function save(){try{localStorage.setItem('strumstorage.v1',JSON.stringify(LANG_Q?{...S,lang:LANG_KEPT}:S));}catch(e){}}
+const STU=new URLSearchParams(location.search).has('student'),TH_KEPT=S.theme;if(STU)S.theme='dark'; // v1.45: student mode is always dark and never saves it
+function save(){try{localStorage.setItem('strumstorage.v1',JSON.stringify((LANG_Q||STU)?{...S,...(LANG_Q?{lang:LANG_KEPT}:{}),...(STU?{theme:TH_KEPT}:{})}:S));}catch(e){}}
 
 const $=id=>document.getElementById(id);
 let rowEls=[], libEls={}, libNow=null;
@@ -1873,9 +1874,9 @@ $('rcv').addEventListener('click',e=>{if(e.target===$('rcv'))closeRecv();});
 window.addEventListener('hashchange',()=>{const g=readHash();if(g)showRecv(g);});
 
 /* v1.45 student mode (?student=1) */
-const STU=new URLSearchParams(location.search).has('student');
 if(STU){
   document.documentElement.classList.add('stu');
+  const tb=$('themeBtn');if(tb)tb.style.display='none';
   if(S.tab==='editor'||S.tab==='compare')S.tab='library';
   const cb=document.createElement('button');cb.id='stuCmp';cb.type='button';document.body.appendChild(cb);
   const lbl=()=>{const t=T[S.lang].tabs;cb.textContent=S.tab==='compare'?t.library:t.compare};
