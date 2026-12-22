@@ -1,7 +1,7 @@
-// StrumStorage service worker — v1.45
+// StrumStorage service worker — v1.46
 // The app page comes from the network first, so a new version shows up the next time the app is opened online.
 // Without a connection, the page and icons come from the cache, so the app works offline.
-const VERSION = 'strum-v1.45';
+const VERSION = 'strum-v1.46';
 const CORE = ['./', './index.html', './apple-touch-icon.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== VERSION).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

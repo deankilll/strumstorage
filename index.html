@@ -421,7 +421,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.45</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.46</span></div>
       </div>
     </div>
   </header>
@@ -875,7 +875,7 @@ function patCard(p){
   const dots=Object.keys(lv).map((_,k)=>`<i class="${k<p.lv?'f':''}"></i>`).join('');
   const el=document.createElement('div');
   el.className=`pcard ${cls}`+(p.id===S.pat?' sel':'');
-  el.innerHTML=`<div class="phead"><div class="pnum">${p.id}</div><div class="pname"><b>${p.n[S.lang==='he'?0:1]}</b><span>${t.lvl} ${p.lv}${lv[p.lv]?' · '+lv[p.lv]:''}</span></div><div class="dots" aria-hidden="true">${dots}</div><button class="pplay" aria-label="${t.play}">${ICON_PLAY}</button></div><div class="pgrid${p.res===4?' r4':''}${p.res===6?' r6':''}" style="--nb:${beats}">${g}</div>`;
+  el.innerHTML=`<div class="phead"><div class="pnum">${esc(p.id)}</div><div class="pname"><b>${esc(p.n[S.lang==='he'?0:1])}</b><span>${t.lvl} ${p.lv}${lv[p.lv]?' · '+lv[p.lv]:''}</span></div><div class="dots" aria-hidden="true">${dots}</div><button class="pplay" aria-label="${t.play}">${ICON_PLAY}</button></div><div class="pgrid${p.res===4?' r4':''}${p.res===6?' r6':''}" style="--nb:${beats}">${g}</div>`;
   el.addEventListener('click',()=>selectPat(p.id));
   return {el,p};
 }
@@ -1435,7 +1435,7 @@ function renderPractice(){
   const mineN=S.mine.filter(p=>p.m===m).length;
   const opt=(k,inner,summary)=>`<div class="prsrc${o.src[k]?' on':''}" data-src="${k}" role="button"><span class="ck">✓</span><b>${t.src[k]}</b>${o.src[k]&&inner?`<div class="opts">${inner}</div>`:`<span class="sm">${summary}</span>`}</div>`;
   h+=opt('lib',lvs.map(l=>`<button class="${o.lvs.includes(l)?'on':''}" data-lv="${l}">${l}</button>`).join(''),o.lvs.length?`${t.levels} ${o.lvs.slice().sort().join(', ')}`:t.levels);
-  h+=opt('sheet',sheets.map(x=>`<button class="${x.id===o.sheetId?'on':''}" data-sheet="${x.id}">${esc(x.title)}</button>`).join(''),sheets.length?`${sheets.length} ${t.src.sheet}`:t.noSheets);
+  h+=opt('sheet',sheets.map(x=>`<button class="${x.id===o.sheetId?'on':''}" data-sheet="${esc(x.id)}">${esc(x.title)}</button>`).join(''),sheets.length?`${sheets.length} ${t.src.sheet}`:t.noSheets);
   h+=opt('rnd',divs.map(([r,n])=>`<button class="${(o.rndRes[m]||[]).includes(r)?'on':''}" data-rr="${r}">${n}</button>`).join(''),'');
   h+=opt('mine','',t.mineN(mineN));
   h+=`</div>
