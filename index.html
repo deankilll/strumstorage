@@ -196,6 +196,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .pact button.danger{background:#D85A30;color:#fff}
 .rndbtn{align-self:center;min-height:42px;border-radius:99px;border:1.5px solid var(--t4);background:var(--card);color:var(--t8);font-size:0.875rem;font-weight:600;padding:0 18px;display:inline-flex;align-items:center;gap:8px}
 .rndbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.mtag{font-style:normal;font-weight:700;font-size:0.6875rem;display:inline-block;direction:ltr;background:var(--c50);color:var(--c8);border-radius:5px;padding:0 3px;margin-inline-end:4px}
 /* sheets */
 .swipe{position:relative;border-radius:18px;overflow:hidden;touch-action:pan-y}
 .swdel{position:absolute;inset-block:0;left:0;width:110px;border:0;background:#D85A30;color:#fff;font-size:0.9375rem;font-weight:600;padding-right:14px;visibility:hidden}
@@ -432,7 +433,7 @@ button,[role=button],.pcard{touch-action:manipulation}
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.47</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.48</span></div>
       </div>
     </div>
   </header>
@@ -957,11 +958,18 @@ function freeName(base,used){let n=used.length+1;while(used.includes(`${base} ${
 function canPlay(){return S.tab!=='editor'||S.ed.open||!!minePat();}
 function ensureDraft(m){if(!S.ed.cells[m]||S.ed.cells[m].length!==BEATS[m]*S.ed.res[m]) S.ed.cells[m]=freshCells(m,S.ed.res[m]);}
 
+/* switch the whole app to a meter, as the meter buttons do */
+function setMeter(m){
+  if(S.sig===m) return;
+  if(playing) stop();
+  S.sig=m; S.active=({'44':3,'34':2,'68':1})[m]; normalizeLibrary(); save();
+  setBpm(curBpm()); renderText(); renderRows(); renderLibrary(); renderEditor();
+}
 function openBuilder(id){
   if(playing) stop();
   const p=id&&S.mine.find(x=>x.id===id);
   if(p){
-    if(S.sig!==p.m){S.sig=p.m;setBpm(curBpm());renderText();renderRows();normalizeLibrary();renderLibrary();}
+    setMeter(p.m);
     S.ed.res[p.m]=+p.res; S.ed.cells[p.m]=parsePat(p.s).map(c=>({h:c.h}));
     S.ed.name=p.name; S.ed.editId=p.id;
   }else{
@@ -1005,7 +1013,7 @@ function randomCells(m,res){
   return best;
 }
 function renderEditor(){
-  const e=T[S.lang].ed, m=S.sig, list=S.mine.filter(p=>p.m===m), open=S.ed.open;
+  const e=T[S.lang].ed, m=S.sig, list=S.mine, open=S.ed.open;
   $('heroT').textContent=e.heroT; $('heroS').hidden=true;
   $('edHero').hidden=list.length>0;
   $('edMineWrap').hidden=!list.length;
@@ -1045,7 +1053,7 @@ function mineCard(p,k){
     for(let i=0;i<res;i++){const idx=b*res+i,c=cells[idx];g+=`<div class="pc ${c.h?'h':'r'}${i===0?' b':''}"><span class="ar">${autoDir(idx)==='D'?'↓':'↑'}</span><span class="ct">${cellInfo(p.m,res,b,i).ct}</span></div>`;}
     g+='</div>';
   }
-  const sub=`${SIGL[p.m]} · ${e.res[p.m][RES_OPTS[p.m].indexOf(res)]}`;
+  const sub=`<i class="mtag">${SIGL[p.m]}</i>${e.res[p.m][RES_OPTS[p.m].indexOf(res)]}`;
   const el=document.createElement('div');
   el.className=`pcard ${cls}`+(p.id===S.minePat?' sel':'');
   el.innerHTML=`<div class="phead"><div class="pnum">${k}</div><div class="pname"><b></b><span>${sub}</span></div><div class="pact"><button data-a="edit">${e.edit}</button><button data-a="share" aria-label="${T[S.lang].sh.share}">${ICON_SHARE}</button><button data-a="del">${e.del}</button></div><button class="pplay" aria-label="${T[S.lang].play}">${ICON_PLAY}</button></div><div class="pgrid${res===4?' r4':''}${res===6?' r6':''}" style="--nb:${beats}">${g}</div>`;
@@ -1063,7 +1071,7 @@ function mineCard(p,k){
   return el;
 }
 function renderMine(){
-  const e=T[S.lang].ed, list=S.mine.filter(p=>p.m===S.sig);
+  const e=T[S.lang].ed, list=S.mine; /* v1.48: every meter, so a saved pattern never seems to disappear */
   $('mineTitle').innerHTML=`${e.mine}<span>${list.length}</span>`;
   const wrap=$('mineList'); wrap.innerHTML=''; mineEls={};
   list.forEach((p,k)=>{const el=mineCard(p,k+1);wrap.appendChild(el);mineEls[p.id]={el,cells:[...el.querySelectorAll('.pc')],btn:el.querySelector('.pplay')};});
@@ -1072,6 +1080,8 @@ function renderMine(){
 function selectMine(id){
   if(playing&&S.minePat===id){stop();return;}
   if(playing) stop();
+  const p=S.mine.find(x=>x.id===id); if(!p) return;
+  setMeter(p.m);
   S.minePat=id; save();
   Object.keys(mineEls).forEach(k=>mineEls[k].el.classList.toggle('sel',k===id));
   start();
@@ -1779,9 +1789,7 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
 }));
 document.querySelectorAll('#sigSeg button').forEach(b=>b.addEventListener('click',()=>{
   if(S.sig===b.dataset.sig) return;
-  const was=playing; if(was) stop();
-  S.sig=b.dataset.sig; S.active=({'44':3,'34':2,'68':1})[S.sig]; normalizeLibrary(); save();
-  setBpm(curBpm()); renderText(); renderRows(); renderLibrary(); renderEditor();
+  const was=playing; setMeter(b.dataset.sig);
   if(was&&S.tab!=='practice'&&canPlay()) start();
 }));
 $('bpmRange').addEventListener('input',e=>setBpm(+e.target.value));
