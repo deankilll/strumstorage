@@ -246,7 +246,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .shrecv span{flex:1;min-width:0;text-align:center}
 .shrecv .btn{flex:none;min-height:42px;font-size:0.875rem;padding:0 14px}
 .rcv{position:fixed;inset:0;z-index:60;background:rgba(20,18,40,.5);display:flex;align-items:center;justify-content:center;padding:16px}
-.rcvbox{width:100%;max-width:420px;max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+.rcvbox{width:100%;max-width:420px;max-height:100%;overflow:auto;background:var(--card);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
 .rcvbox h3{margin:0;text-align:center;font-size:1.25rem;color:var(--ink)}
 .rcvbox .sub{text-align:center;color:var(--ink2);font-size:0.875rem;margin-top:-6px}
 .rcvlist{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:4px 10px}
@@ -259,7 +259,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .rcvbox .pcard{cursor:pointer}
 @media (max-width:420px){.pact{gap:4px}.pact button{min-width:36px;padding:0 7px}.mytop+.plist .pplay,#mineList .pplay{width:40px;height:40px}}
 .seg.minis{flex:none;width:150px}
-.seg.minis button{flex:1;min-height:38px;font-size:0.875rem}
+.seg.minis button{flex:1;min-width:44px;padding:0 6px;min-height:38px;font-size:0.875rem}
 .shmeta .tgl{flex:1;min-height:42px}
 .strip{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 0;display:flex;flex-direction:column;gap:10px}
 .stripsrc{display:flex;gap:6px;align-items:center;padding:0 12px;flex-wrap:wrap}
@@ -269,7 +269,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .stripsrc .lvs{display:flex;gap:4px}
 .stripsrc .lvs button{min-width:34px;min-height:32px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);font-size:0.8125rem;padding:0 8px}
 .stripsrc .lvs button.on{background:var(--t50);border-color:var(--t4);color:var(--t8);font-weight:700}
-.striprow{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 4px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.striprow{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 4px;scroll-snap-type:x proximity;scroll-padding-inline:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .striprow::-webkit-scrollbar{display:none}
 .scard{flex:none;width:auto;min-width:120px;scroll-snap-align:start;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);padding:8px 10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:start;color:var(--ink)}
 .scard:active{transform:scale(.97);background:var(--t50)}
@@ -288,7 +288,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .rowmenu button{white-space:nowrap;min-height:40px;border-radius:10px;border:0;background:var(--t50);color:var(--t8);font-size:0.875rem;font-weight:600;padding:0 12px}
 .rowmenu button:disabled{opacity:.35}
 .shcur{position:absolute;z-index:4;pointer-events:none;border-radius:6px;background:rgba(232,86,47,.28);box-shadow:inset 0 0 0 2px #E8562F;transition:left .04s}
-.rowmenu button.play{background:var(--t6);color:#fff}
+.rowmenu button.play{display:block;width:auto;height:auto;box-shadow:none;background:var(--t6);color:#fff}
 .rowmenu button.del{background:#D85A30;color:#fff}
 /* practice — orange-red accent, selections filled */
 #view-practice{--pk:#E8562F;--pkd:#C2421F}
@@ -316,7 +316,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .prsub .prchip{min-height:34px;padding:0 12px;font-size:0.8125rem}
 .prseg{display:flex;background:var(--card);border:1.5px solid var(--line);border-radius:99px;padding:4px;gap:4px}
 .prseg button{flex:1;min-height:40px;border:0;border-radius:99px;background:transparent;color:var(--ink2);font-size:0.9375rem}
-.prseg button.on{background:var(--pk);color:#fff;font-weight:700}
+.prseg button.on{background:var(--pk,var(--t6));color:#fff;font-weight:700}
 .prunit{text-align:center;color:var(--mut);font-size:0.8125rem;margin-top:-4px}
 .stepper{display:flex;align-items:center;justify-content:center;gap:14px}
 .stepper button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;padding:0}
@@ -342,8 +342,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .prsegs{display:flex;justify-content:center;gap:6px;margin-top:8px}
 .prsegs i{width:28px;height:6px;border-radius:9px;background:var(--line)}
 .prsegs i.on{background:var(--pk)}
-.prchord{display:flex;align-items:baseline;justify-content:center;gap:14px;margin:0 0 12px;direction:ltr}
-.prchord b{font-size:3.375rem;line-height:1;font-weight:800;color:var(--pk)}
+.prchord{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:14px;margin:0 0 12px;direction:ltr}
+.prchord b{font-size:min(3.375rem,14vw);line-height:1;font-weight:800;color:var(--pk)}
 .prchord span{font-size:1.0625rem;color:var(--mut);font-weight:600}
 .chin{text-align:left;font-size:1.125rem;letter-spacing:.5px}
 .prerr{color:#D85A30;font-size:0.8125rem;min-height:0}
@@ -398,10 +398,21 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
 @media (max-width:420px){.pact button{min-width:44px}}
 .prsrc.on .ck,.prsrc .opts button.on{background:var(--pkd);border-color:var(--pkd)}/* white text readable on the selected chips */
 
+/* v1.47 fixes: the settings panel hangs from the header (it was cut off when the header wrapped), 44px touch areas without changing the look,
+   no double-tap zoom on fast taps, room for the notch in landscape, and a scrollbar for the pattern strip when there is a mouse */
+header{position:relative}.hbtns{position:static}.setpanel{top:calc(100% + 2px)}
+button,[role=button],.pcard{touch-action:manipulation}
+.seg.minis button,.shmeta .tgl,.stripsrc button,.ibtn,.mini-step button,.xbtn,.rndbtn{position:relative}
+.seg.minis button::before,.shmeta .tgl::before,.stripsrc button::before,.ibtn::before,.mini-step button::before,.xbtn::before,.rndbtn::before{content:"";position:absolute;inset:-3px 0}
+.stripsrc .src::before{inset:-4px 0}.stripsrc .lvs button::before{inset:-2px -2px -10px}.ibtn::before{inset:-3px}.mini-step button::before{inset:-5px}.xbtn::before{inset:-1px}
+.app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+@media (min-width:768px){.app{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}}
+@media (hover:hover) and (pointer:fine){.striprow{scrollbar-width:thin}.striprow::-webkit-scrollbar{display:block;height:8px}}
+
 /* v1.45 student mode (?student=1): patterns, practice and sheets only; compare on a side button */
 #stuCmp{display:none}
 .stu body{padding-right:max(0px,env(safe-area-inset-right))}
-@media(max-width:700px){.stu .app{padding-right:38px}}
+@media(max-width:1180px){.stu .app{padding-right:38px}}
 .stu .tab[data-tab=editor],.stu .tab[data-tab=compare]{display:none}
 .stu #stuCmp{display:flex;align-items:center;justify-content:center;position:fixed;top:42%;right:0;z-index:31;min-height:104px;min-width:34px;padding:10px 4px;writing-mode:vertical-rl;font:inherit;font-weight:800;color:#fff;background:var(--acc,#5448b8);border:0;border-radius:14px 0 0 14px;box-shadow:0 3px 10px #0004;cursor:pointer}
 .stu #rcvSave{display:none}
@@ -421,7 +432,7 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.46</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.47</span></div>
       </div>
     </div>
   </header>
@@ -484,9 +495,9 @@ footer{margin-top:22px;display:flex;justify-content:space-between;align-items:ce
   <section id="view-practice" hidden>
     <div id="prSetup"></div>
     <div id="prRun" hidden>
-      <div class="prpills"><span class="prpill" id="prClock"></span><span class="prpill" id="prBpm"></span><span class="prpill" id="prRound"></span></div>
+      <div class="prpills"><span class="prpill" id="prClock"></span><span class="prpill" id="prBpm" dir="ltr"></span><span class="prpill" id="prRound"></span></div>
       <div class="prbar"><small id="prBarLbl"></small><div class="prbig" id="prBig"></div><div class="prsegs" id="prSegs"></div></div>
-      <div class="prchord" id="prChord" hidden><b id="prChNow"></b><span id="prChNext"></span></div>
+      <div class="prchord" id="prChord" hidden><b id="prChNow"></b><span id="prChNext" dir="auto"></span></div>
       <div class="prcur" id="prCur"></div>
       <div class="prnextlbl" id="prNextLbl"></div>
       <div class="prnext" id="prNext"></div>
@@ -554,9 +565,9 @@ const T = {
       untitled:'פריטה',saved:'נשמר',updated:'עודכן',
       rnd:'פריטה רנדומלית',
       dupMine:'הפריטה הזו כבר שמורה',inLib:n=>`נשמר. שימו לב: זו פריטה ${n} בספרייה`,
-      imported:n=>`יובאו ${n} פריטות`,badFile:'הקובץ לא תקין',deleted:'נמחק'},
+      imported:n=>n===1?'יובאה פריטה אחת':`יובאו ${n} פריטות`,badFile:'הקובץ לא תקין',deleted:'נמחק'},
     pr:{title:'תרגול',sources:'מקורות',src:{lib:'מחסן',sheet:'דף',rnd:'רנדומליות',mine:'שלי'},levels:'רמות',
-      noSheets:'אין דפים',mineN:n=>n?`${n} פריטות`:'אין פריטות שמורות',
+      noSheets:'אין דפים',sheetsN:n=>n===1?'דף אחד':`${n} דפים`,mineN:n=>n===1?'פריטה אחת':n?`${n} פריטות`:'אין פריטות שמורות',
       every:'החלפה כל',bars:'תיבות',duration:'משך',dur:{rounds:'סבבים',minutes:'דקות',endless:'בלי סוף'},
       roundsN:n=>n===1?'סבב אחד':`${n} סבבים`,minutesN:n=>n===1?'דקה':`${n} דקות`,
       ramp:'טמפו עולה',rampStep:'קפיצה אחרי כל סבב',rampCap:'עד',start:'התחל תרגול',empty:'בחרו לפחות מקור אחד עם פריטות',
@@ -600,9 +611,9 @@ const T = {
       untitled:'Pattern',saved:'Saved',updated:'Updated',
       rnd:'Random pattern',
       dupMine:'This pattern is already saved',inLib:n=>`Saved. Note: this is pattern ${n} in the library`,
-      imported:n=>`Imported ${n} patterns`,badFile:'Invalid file',deleted:'Deleted'},
+      imported:n=>n===1?'Imported 1 pattern':`Imported ${n} patterns`,badFile:'Invalid file',deleted:'Deleted'},
     pr:{title:'Practice',sources:'Sources',src:{lib:'Library',sheet:'Sheet',rnd:'Random',mine:'Mine'},levels:'Levels',
-      noSheets:'No sheets',mineN:n=>n?`${n} patterns`:'No saved patterns',
+      noSheets:'No sheets',sheetsN:n=>n===1?'1 sheet':`${n} sheets`,mineN:n=>n===1?'1 pattern':n?`${n} patterns`:'No saved patterns',
       every:'Switch every',bars:'bars',duration:'Length',dur:{rounds:'Rounds',minutes:'Minutes',endless:'Endless'},
       roundsN:n=>n===1?'1 round':`${n} rounds`,minutesN:n=>n===1?'1 minute':`${n} minutes`,
       ramp:'Rising tempo',rampStep:'Step after each round',rampCap:'Up to',start:'Start practice',empty:'Pick at least one source with patterns',
@@ -747,7 +758,22 @@ if(!ROWS[S.sig]) S.sig='44';
 if(!S.theme) S.theme=document.documentElement.dataset.theme||'light';
 if(!Array.isArray(S.mine)) S.mine=[];
 const STU=new URLSearchParams(location.search).has('student'),TH_KEPT=S.theme;if(STU)S.theme='dark'; // v1.45: student mode is always dark and never saves it
-function save(){try{localStorage.setItem('strumstorage.v1',JSON.stringify((LANG_Q||STU)?{...S,...(LANG_Q?{lang:LANG_KEPT}:{}),...(STU?{theme:TH_KEPT}:{})}:S));}catch(e){}}
+let lastRaw=null; /* what this tab last wrote; null when saving failed */
+function save(){try{const raw=JSON.stringify((LANG_Q||STU)?{...S,...(LANG_Q?{lang:LANG_KEPT}:{}),...(STU?{theme:TH_KEPT}:{})}:S);localStorage.setItem('strumstorage.v1',raw);lastRaw=raw;}catch(e){lastRaw=null;}}
+/* v1.47: patterns and sheets saved in another open tab are taken in, so the next save here does not erase them */
+function syncStore(){
+  if(!lastRaw) return;
+  let raw=null,d; try{raw=localStorage.getItem('strumstorage.v1');if(!raw||raw===lastRaw) return;d=JSON.parse(raw);}catch(e){return;}
+  if(!d||!Array.isArray(d.mine)||!Array.isArray(d.sheets)) return;
+  lastRaw=raw;
+  if(JSON.stringify([d.mine,d.sheets])===JSON.stringify([S.mine,S.sheets])) return;
+  S.mine=d.mine.filter(validMine); S.sheets=d.sheets;
+  if(playing&&!canPlay()) stop();
+  renderEditor(); renderSheets(); if(S.tab==='practice') renderPractice();
+}
+window.addEventListener('storage',e=>{if(e.key==='strumstorage.v1') syncStore();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) syncStore();});
+window.addEventListener('pageshow',e=>{if(e.persisted) syncStore();});
 
 const $=id=>document.getElementById(id);
 let rowEls=[], libEls={}, libNow=null;
@@ -759,7 +785,7 @@ const ICON_MOON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
 const ICON_SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 
 function curBpm(){return S.bpms[S.sig];}
-function setBpm(v){const x=Math.max(40,Math.min(200,Math.round(+v||80)));S.bpms[S.sig]=x;$('bpmRange').value=x;$('bpmVal').textContent=x;save();}
+function setBpm(v){const x=Math.max(40,Math.min(200,Math.round(+v||80)));S.bpms[S.sig]=x;$('bpmRange').value=x;$('bpmVal').textContent=x;if(PR.running) PR.baseBpm=x;save();}
 
 function visiblePats(){return PATS.filter(p=>p.m===S.sig&&(!S.level||p.lv===S.level));}
 function normalizeLibrary(){
@@ -777,6 +803,7 @@ function applyTheme(){
   $('themeLbl').textContent=dark?t.toLight:t.toDark;
 }
 
+let stuLbl=null; /* student mode: the text of the side button */
 function renderText(){
   const t=T[S.lang];
   document.documentElement.lang=S.lang; document.documentElement.dir=S.lang==='he'?'rtl':'ltr';
@@ -797,6 +824,7 @@ function renderText(){
   document.querySelectorAll('#sigSeg button').forEach(b=>b.classList.toggle('on',b.dataset.sig===S.sig));
   setPlayIcon();
   applyTheme();
+  if(stuLbl) stuLbl();
 }
 
 function setPlayIcon(){
@@ -922,6 +950,11 @@ S.ed={open:false,editId:null,name:'',res:{'44':2,'34':2,'68':3},cells:{}};
 let edCellEls=[], edNow=null, mineEls={};
 function draftPat(){const m=S.sig,res=S.ed.res[m];return {m,res,cells:S.ed.cells[m]};}
 function minePat(){const p=S.mine.find(x=>x.id===S.minePat&&x.m===S.sig);return p?{m:p.m,res:+p.res,cells:parsePat(p.s)}:null;}
+/* the saved pattern being edited; in another meter the draft is a new pattern, so the original is never overwritten */
+function editedPat(){return S.ed.editId&&S.mine.find(p=>p.id===S.ed.editId&&p.m===S.sig)||null;}
+function freeName(base,used){let n=used.length+1;while(used.includes(`${base} ${n}`)) n++;return `${base} ${n}`;}
+/* in the editor there is something to play only with the builder open or a selected pattern of this meter */
+function canPlay(){return S.tab!=='editor'||S.ed.open||!!minePat();}
 function ensureDraft(m){if(!S.ed.cells[m]||S.ed.cells[m].length!==BEATS[m]*S.ed.res[m]) S.ed.cells[m]=freshCells(m,S.ed.res[m]);}
 
 function openBuilder(id){
@@ -979,11 +1012,11 @@ function renderEditor(){
   $('builder').hidden=!open;
   if(open){$('edHero').hidden=true;$('edMineWrap').hidden=true;}
   $('mineFoot').hidden=open;
-  $('mineExp').textContent=e.exp; $('mineImp').textContent=e.imp; $('mineExp').hidden=!S.mine.length;
+  $('mineExp').textContent=e.exp; $('mineImp').textContent=e.imp; $('mineExp').hidden=!S.mine.length&&!S.sheets.length;
   if(open){
     ensureDraft(m);
     const res=S.ed.res[m], beats=BEATS[m];
-    $('bTitle').textContent=S.ed.editId?e.editT:e.newT;
+    $('bTitle').textContent=editedPat()?e.editT:e.newT;
     $('edName').placeholder=e.namePh; if(document.activeElement!==$('edName')) $('edName').value=S.ed.name;
     $('edRes').innerHTML=RES_OPTS[m].map((r,k)=>`<button class="${r===res?'on':''}" data-r="${r}">${e.res[m][k]}</button>`).join('');
     $('edRes').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>setRes(+b.dataset.r)));
@@ -1000,7 +1033,7 @@ function renderEditor(){
     g.innerHTML=h; edNow=null;
     edCellEls=[...g.querySelectorAll('.pc')];
     edCellEls.forEach((el,idx)=>{paintCell(idx);el.addEventListener('click',()=>tapCell(idx));});
-    $('edSave').textContent=S.ed.editId?e.update:e.save; $('edCancel').textContent=e.cancel;
+    $('edSave').textContent=editedPat()?e.update:e.save; $('edCancel').textContent=e.cancel;
   }
   renderMine();
 }
@@ -1048,9 +1081,9 @@ function saveDraft(){
   if(!d.cells.some(c=>c.h)){toast(e.noHits);return;}
   const s=patStr(m,d.res,d.cells), key=normStr(s);
   if(S.mine.find(p=>p.m===m&&normStr(p.s)===key&&p.id!==S.ed.editId)){toast(e.dupMine);return;}
-  const name=$('edName').value.trim()||`${e.untitled} ${S.mine.filter(p=>p.m===m).length+(S.ed.editId?0:1)}`;
+  const name=$('edName').value.trim()||freeName(e.untitled,S.mine.filter(p=>p.m===m&&p.id!==S.ed.editId).map(p=>p.name));
   const rec={m,res:d.res,s,name};
-  const cur=S.ed.editId&&S.mine.find(p=>p.id===S.ed.editId);
+  const cur=editedPat();
   let id;
   if(cur){Object.assign(cur,rec);id=cur.id;}
   else{id='m'+Date.now().toString(36);rec.id=id;S.mine.push(rec);}
@@ -1090,14 +1123,14 @@ function importMine(file){
       let ns=0;
       if(!Array.isArray(data)&&Array.isArray(data.sheets)) data.sheets.forEach(sh=>{
         if(!sh||!BEATS[sh.m]||!Array.isArray(sh.rows)) return;
-        const rows=sh.rows.filter(x=>x&&okRow(sh.m,+x.res,String(x.s||'').replace(/>/g,'')||'')).map(x=>({...x,res:+x.res})).slice(0,60);
+        const rows=sh.rows.filter(x=>x&&okRow(sh.m,+x.res,String(x.s||'').replace(/>/g,'')||'')).map(x=>({...x,res:+x.res})).slice(0,MAX_ROWS);
         if(!rows.length) return;
         const key=JSON.stringify([sh.title,rows.map(x=>x.s)]);
         if(S.sheets.some(o=>JSON.stringify([o.title,(o.rows||[]).map(x=>x.s)])===key)) return;
         S.sheets.push({...sh,rows,id:'s'+Date.now().toString(36)+ns}); ns++;
       });
       save(); renderEditor(); if(ns&&typeof renderSheets==='function') renderSheets();
-      toast(e.imported(n)+(ns?(S.lang==='he'?` · ${ns} דפים`:` · ${ns} sheets`):''));
+      toast(e.imported(n)+(ns?` · ${T[S.lang].pr.sheetsN(ns)}`:''));
     }catch(x){toast(e.badFile);}
   };
   r.readAsText(file);
@@ -1110,6 +1143,8 @@ if(!Array.isArray(S.sheets)) S.sheets=[];
 let shPick=null, shPage=0, shPages=[];
 let shPlay=null, shPlayPat=null; /* the sheet row now playing */
 let shView=null; /* a received sheet shown without saving */
+const MAX_ROWS=500;
+const shTitle=sh=>String(sh.title||'').trim()||T[S.lang].sh.newName;
 const curSheet=()=>shView||S.sheets.find(x=>x.id===S.shOpen)||null;
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
 function arrowsOf(s){return s.split(' ').map(g=>[...g.replace(/>/g,'')].map(c=>c==='D'?'↓':c==='U'?'↑':'·').join('')).join('  ');}
@@ -1126,8 +1161,8 @@ function renderSheets(){
     const L=$('shList'); L.innerHTML='';
     S.sheets.forEach(x=>{
       const wrap=document.createElement('div'); wrap.className='swipe';
-      wrap.innerHTML=`<button class="swdel">${t.del}</button><div class="shcard"><div class="shname"><b></b><span>${SIGL[x.m]} · ${t.rows(x.rows.length)}</span></div><span class="chev">‹</span></div>`;
-      const el=wrap.querySelector('.shcard'); el.querySelector('b').textContent=x.title;
+      wrap.innerHTML=`<button class="swdel">${t.del}</button><div class="shcard"><div class="shname"><b></b><span>${SIGL[x.m]} · ${t.rows(x.rows.length)}</span></div><span class="chev">${S.lang==='he'?'‹':'›'}</span></div>`;
+      const el=wrap.querySelector('.shcard'); el.querySelector('b').textContent=shTitle(x);
       let x0=null,y0=0,dx=0,drag=false;
       const setOpen=o=>{document.querySelectorAll('.swipe.open').forEach(w=>{if(w!==wrap)w.classList.remove('open');});wrap.classList.toggle('open',o);el.style.transform='';};
       el.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;dx=0;drag=false;});
@@ -1190,7 +1225,7 @@ function renderStrip(sh){
       const s=patStr(sh.m,shNew.res,shNew.cells), res=shNew.res; shNew.cells=freshCells(sh.m,res);
       /* also saved to "my patterns" (unless it is already there) */
       let mine=S.mine.find(p=>p.m===sh.m&&normStr(p.s)===normStr(s));
-      if(!mine){mine={id:'m'+Date.now().toString(36),m:sh.m,res,s,name:`${T[S.lang].ed.untitled} ${S.mine.filter(p=>p.m===sh.m).length+1}`};S.mine.push(mine);}
+      if(!mine){mine={id:'m'+Date.now().toString(36),m:sh.m,res,s,name:freeName(T[S.lang].ed.untitled,S.mine.filter(p=>p.m===sh.m).map(p=>p.name))};S.mine.push(mine);}
       renderMine();
       addRow(sh,{res,s,name:mine.name});
     });
@@ -1278,13 +1313,14 @@ function drawPage(sh,items,pi,pn,cv,styleOverride){
   g.setTransform(1,0,0,1,0,0); cv._hits=[];
   g.fillStyle=st==='paper'?'#FBF7EC':'#fff'; g.fillRect(0,0,PW,PH);
   g.textBaseline='alphabetic'; g.direction=rtl?'rtl':'ltr'; g.textAlign='center';
+  const ttl=shTitle(sh), fit=px=>{do{g.font=`700 ${px}px ${font}`;px-=2;}while(px>=20&&g.measureText(ttl).width>PW-120);}; /* a long title shrinks to the page width */
   if(st==='bold'){
     g.fillStyle='#534AB7'; g.fillRect(0,0,PW,200);
-    g.fillStyle='#fff'; g.font=`700 58px ${font}`; g.fillText(sh.title||t.newName,PW/2,118);
+    g.fillStyle='#fff'; fit(58); g.fillText(ttl,PW/2,118);
     g.font=`400 30px ${font}`; g.fillStyle='#CECBF6'; g.fillText(SIGL[sh.m],PW/2,166);
   }else{
-    g.fillStyle=ink; g.font=`700 56px ${font}`; g.fillText(sh.title||t.newName,PW/2,140);
-    if(st==='paper'){const w=Math.min(PW-200,g.measureText(sh.title||t.newName).width+60);g.strokeStyle='#C9A86A';g.lineWidth=3;g.beginPath();g.moveTo(PW/2-w/2,160);g.lineTo(PW/2+w/2,160);g.stroke();}
+    g.fillStyle=ink; fit(56); g.fillText(ttl,PW/2,140);
+    if(st==='paper'){const w=Math.min(PW-200,g.measureText(ttl).width+60);g.strokeStyle='#C9A86A';g.lineWidth=3;g.beginPath();g.moveTo(PW/2-w/2,160);g.lineTo(PW/2+w/2,160);g.stroke();}
     g.font=`400 30px ${font}`; g.fillStyle=soft; g.fillText(SIGL[sh.m],PW/2,st==='paper'?205:190);
   }
   const M=56, labW=combo?185:(st==='cards'||st==='bold'?210:190), gx0=rtl?M:M+labW, gx1=rtl?PW-M-labW:PW-M, beats=BEATS[sh.m];
@@ -1374,7 +1410,7 @@ async function exportSheet(){
   try{
     const pages=sheetLayout(sh), cv=document.createElement('canvas'); cv.width=PW; cv.height=PH;
     const jpegs=pages.map((p,i)=>{drawPage(sh,p,i,pages.length,cv);return b64ToBytes(cv.toDataURL('image/jpeg',0.92).split(',')[1]);});
-    const blob=buildPdf(jpegs), fname=(sh.title||t.newName).replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf';
+    const blob=buildPdf(jpegs), fname=(shTitle(sh).replace(/[\\/:*?"<>|]+/g,' ').trim()||'StrumStorage')+'.pdf';
     let dl=null; try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;}catch(x){}
     if(dl){try{await dl.save({filename:fname,data:blob});}catch(x){}return;}
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=fname; document.body.appendChild(a); a.click();
@@ -1383,21 +1419,24 @@ async function exportSheet(){
 }
 function newSheet(){
   const t=T[S.lang].sh;
-  const sh={id:'s'+Date.now().toString(36),title:`${t.newName} ${S.sheets.length+1}`,m:S.sig,ref:true,names:false,rows:[]};
+  const sh={id:'s'+Date.now().toString(36),title:freeName(t.newName,S.sheets.map(x=>x.title)),m:S.sig,ref:true,names:false,rows:[]};
   S.sheets.push(sh); S.shOpen=sh.id; shPick=null; shPage=0; save(); renderSheets(); window.scrollTo({top:0});
 }
 
 /* ---------- practice ---------- */
 const PR_DEF={src:{lib:true,sheet:false,rnd:false,mine:false},lvs:[1],sheetId:null,rndRes:{'44':[2],'34':[2],'68':[3]},every:4,mode:'rounds',rounds:3,minutes:10,ramp:false,step:5,cap:120,chOn:false,chText:'',chRate:1,shuffle:false};
 S.pr=Object.assign(JSON.parse(JSON.stringify(PR_DEF)),S.pr||{});
+S.pr.rndRes=Object.assign({'44':[2],'34':[2],'68':[3]},S.pr.rndRes); /* settings saved before 3/4 existed */
 if(S.pr.chText==='G D Em C') S.pr.chText='';
 if(!S.pr.shufV2){S.pr.shuffle=false;S.pr.shufV2=true;}
 let PR={running:false};
 let prCellEls=[], prNow=null, prClockT=null, prWake=null;
+/* the chosen sheet, or the first one when the choice belongs to another meter (the choice itself is kept) */
+function prSheet(){const l=S.sheets.filter(x=>x.m===S.sig&&x.rows.length);return l.find(x=>x.id===S.pr.sheetId)||l[0]||null;}
 function prPool(){
   const m=S.sig, o=S.pr, lang=S.lang==='he'?0:1, t=T[S.lang].pr, pool=[];
   if(o.src.lib) PATS.filter(p=>p.m===m&&o.lvs.includes(p.lv)).forEach(p=>pool.push({res:p.res,cells:p.cells,name:p.n[lang].replace(/[⁦⁩]/g,''),tag:`${t.srcLbl.lib} · ${p.id}`}));
-  if(o.src.sheet){const sh=S.sheets.find(x=>x.id===o.sheetId&&x.m===m); if(sh) sh.rows.forEach(r=>pool.push({res:r.res,cells:parsePat(r.s),name:r.name,tag:`${t.srcLbl.sheet} · ${sh.title}`}));}
+  if(o.src.sheet){const sh=prSheet(); if(sh) sh.rows.forEach(r=>pool.push({res:r.res,cells:parsePat(r.s),name:r.name,tag:`${t.srcLbl.sheet} · ${shTitle(sh)}`}));}
   if(o.src.mine) S.mine.filter(p=>p.m===m).forEach(p=>pool.push({res:+p.res,cells:parsePat(p.s),name:p.name,tag:t.srcLbl.mine}));
   if(o.src.rnd) (o.rndRes[m]||[]).forEach(r=>{for(let i=0;i<4;i++){const c=randomCells(m,r);pool.push({res:r,cells:c.map(x=>({h:x.h})),name:t.srcLbl.rnd,tag:t.srcLbl.rnd});}});
   if(o.shuffle) for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
@@ -1428,14 +1467,14 @@ function renderPractice(){
   const t=T[S.lang].pr, o=S.pr, m=S.sig;
   const lvs=[...new Set(PATS.filter(p=>p.m===m).map(p=>p.lv))].sort();
   const sheets=S.sheets.filter(x=>x.m===m&&x.rows.length);
-  if(o.src.sheet&&!sheets.some(x=>x.id===o.sheetId)) o.sheetId=sheets[0]?sheets[0].id:null;
+  const curSh=prSheet();
   const divs=T[S.lang].sh.rndRes[m];
   let h=`<div class="prset"><h2>${t.title}</h2>
   <div class="prsec"><b>${t.sources}</b><div class="prsrcs">`;
   const mineN=S.mine.filter(p=>p.m===m).length;
   const opt=(k,inner,summary)=>`<div class="prsrc${o.src[k]?' on':''}" data-src="${k}" role="button"><span class="ck">✓</span><b>${t.src[k]}</b>${o.src[k]&&inner?`<div class="opts">${inner}</div>`:`<span class="sm">${summary}</span>`}</div>`;
   h+=opt('lib',lvs.map(l=>`<button class="${o.lvs.includes(l)?'on':''}" data-lv="${l}">${l}</button>`).join(''),o.lvs.length?`${t.levels} ${o.lvs.slice().sort().join(', ')}`:t.levels);
-  h+=opt('sheet',sheets.map(x=>`<button class="${x.id===o.sheetId?'on':''}" data-sheet="${esc(x.id)}">${esc(x.title)}</button>`).join(''),sheets.length?`${sheets.length} ${t.src.sheet}`:t.noSheets);
+  h+=opt('sheet',sheets.map(x=>`<button class="${x===curSh?'on':''}" data-sheet="${esc(x.id)}">${esc(shTitle(x))}</button>`).join(''),sheets.length?t.sheetsN(sheets.length):t.noSheets);
   h+=opt('rnd',divs.map(([r,n])=>`<button class="${(o.rndRes[m]||[]).includes(r)?'on':''}" data-rr="${r}">${n}</button>`).join(''),'');
   h+=opt('mine','',t.mineN(mineN));
   h+=`</div>
@@ -1446,8 +1485,8 @@ function renderPractice(){
   if(o.mode==='minutes') h+=`<div class="stepper"><button data-st="minutes" data-d="-1">−</button><b>${t.minutesN(o.minutes)}</b><button data-st="minutes" data-d="1">+</button></div>`;
   h+=`</div>
   <div class="prcard"><div class="prrow"><b>${t.ramp}</b><button class="switch${o.ramp?' on':''}" id="prRamp" aria-label="${t.ramp}"></button></div>`;
-  if(o.ramp) h+=`<div class="prrow"><span>${t.rampStep}</span><div class="mini-step"><button data-st="step" data-d="-1">−</button><b>+${o.step}</b><button data-st="step" data-d="1">+</button></div></div>
-  <div class="prrow"><span>${t.rampCap}</span><div class="mini-step"><button data-st="cap" data-d="-5">−</button><b>${o.cap} BPM</b><button data-st="cap" data-d="5">+</button></div></div>`;
+  if(o.ramp) h+=`<div class="prrow"><span>${t.rampStep}</span><div class="mini-step"><button data-st="step" data-d="-1">−</button><b dir="ltr">+${o.step}</b><button data-st="step" data-d="1">+</button></div></div>
+  <div class="prrow"><span>${t.rampCap}</span><div class="mini-step"><button data-st="cap" data-d="-5">−</button><b dir="ltr">${o.cap} BPM</b><button data-st="cap" data-d="5">+</button></div></div>`;
   h+=`</div>`;
   const ch=parseChords(o.chText);
   h+=`<div class="prcard"><div class="prrow"><b>${t.chords}</b><button class="switch${o.chOn?' on':''}" id="prChOn" aria-label="${t.chords}"></button></div>`;
@@ -1495,7 +1534,7 @@ function prStart(){
     chSched.cycle=pos;
   }
   if(playing) stop();
-  PR={running:true,done:false,countIn:true,pool,idx:0,bar:0,round:0,played:0,startBpm:curBpm(),t0:null,ending:false,cur:pool[0],chords:chSched?chSched.map(x=>x.c):null,chSched,gt:0};
+  PR={running:true,done:false,countIn:true,pool,idx:0,bar:0,round:0,played:0,startBpm:curBpm(),baseBpm:curBpm(),t0:null,ending:false,cur:pool[0],chords:chSched?chSched.map(x=>x.c):null,chSched,gt:0};
   PR.nextPool=prNextPool(pool[pool.length-1]);
   renderPractice(); prShowState({idx:0,bar:0,round:0,count:true}); prShowChord(0); start();
   PR.tStart=ctx.currentTime;
@@ -1505,7 +1544,7 @@ function prStart(){
 function prShowChord(i){
   const c=PR.chords; $('prChord').hidden=!c; if(!c) return;
   $('prChNow').textContent=c[i%c.length];
-  $('prChNext').textContent=c.length>1?`${T[S.lang].pr.chNext}: ${c[(i+1)%c.length]}`:'';
+  $('prChNext').textContent=c.length>1?`${T[S.lang].pr.chNext}: \u2066${c[(i+1)%c.length]}\u2069`:'';
 }
 function prTick(){
   if(!PR.running||!ctx) return;
@@ -1566,7 +1605,7 @@ function prFinish(){
   PR.running=false; PR.done=true;
   clearInterval(prClockT);
   if(playing) stop();
-  if(S.bpms[S.sig]!==PR.startBpm) setBpm(PR.startBpm);
+  if(S.bpms[S.sig]!==PR.baseBpm) setBpm(PR.baseBpm);
   try{prWake&&prWake.release();}catch(e){} prWake=null;
   renderPractice();
 }
@@ -1704,7 +1743,7 @@ function draw(){
   raf=requestAnimationFrame(draw);
 }
 function start(){
-  initAudio(); if(ctx.state==='suspended') ctx.resume();
+  initAudio(); if(ctx.state!=='running'){const r=ctx.resume();r&&r.catch&&r.catch(()=>{});} /* iOS also has 'interrupted' (after a call) */
   playing=true; tick=0; queue=[]; nextTime=ctx.currentTime+0.06;
   timer=setInterval(scheduler,25); scheduler(); raf=requestAnimationFrame(draw);
   setPlayIcon();
@@ -1716,7 +1755,7 @@ function stop(){
   if(edNow){edNow.classList.remove('now');edNow=null;}
   if(rcvNow){rcvNow.classList.remove('now');rcvNow=null;}
   if(shPlay!==null){shPlay=null;shPlayPat=null;$('shCur').hidden=true;}
-  if(PR.running&&!PR.done){PR.running=false;clearInterval(prClockT);if(S.bpms[S.sig]!==PR.startBpm)setBpm(PR.startBpm);try{prWake&&prWake.release();}catch(e){}}
+  if(PR.running&&!PR.done){PR.running=false;clearInterval(prClockT);if(S.bpms[S.sig]!==PR.baseBpm)setBpm(PR.baseBpm);try{prWake&&prWake.release();}catch(e){}}
   setPlayIcon(); save();
 }
 
@@ -1728,20 +1767,22 @@ $('themeBtn').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'da
 $('setBtn').addEventListener('click',e=>{e.stopPropagation();$('setPanel').hidden=!$('setPanel').hidden;});
 $('setPanel').addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',()=>{$('setPanel').hidden=true;});
+/* patterns made in a sheet show in the editor, and the other way round */
+function refreshTab(){if(S.tab==='editor') renderEditor(); else if(S.tab==='sheets') renderSheets();}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
   if(S.tab===b.dataset.tab) return;
   if(playing) stop();
   S.tab=b.dataset.tab; if(S.tab==='practice'&&PR.done) PR={running:false};
   if(shView){shView=null;S.shOpen=null;renderSheets();}
   if(S.tab==='library'){S.level=1;normalizeLibrary();renderLibrary();}
-  save(); renderText();
+  save(); renderText(); refreshTab();
 }));
 document.querySelectorAll('#sigSeg button').forEach(b=>b.addEventListener('click',()=>{
   if(S.sig===b.dataset.sig) return;
   const was=playing; if(was) stop();
   S.sig=b.dataset.sig; S.active=({'44':3,'34':2,'68':1})[S.sig]; normalizeLibrary(); save();
   setBpm(curBpm()); renderText(); renderRows(); renderLibrary(); renderEditor();
-  if(was&&S.tab!=='practice') start();
+  if(was&&S.tab!=='practice'&&canPlay()) start();
 }));
 $('bpmRange').addEventListener('input',e=>setBpm(+e.target.value));
 $('m5').addEventListener('click',()=>setBpm(curBpm()-5));
@@ -1750,7 +1791,7 @@ $('p1').addEventListener('click',()=>setBpm(curBpm()+1));
 $('p5').addEventListener('click',()=>setBpm(curBpm()+5));
 let taps=[];
 $('tapBtn').addEventListener('click',()=>{const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);if(taps.length>5)taps.shift();if(taps.length>=2){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/iv);}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rcv').hidden){closeRecv();return;}if(e.code==='Space'&&!e.target.closest('input,textarea,select,button,[role=button]')){e.preventDefault();if(!$('rcv').hidden){if(rcvPat)playing?stop():start();return;}if(S.tab==='sheets'){if(playing)stop();return;}if(S.tab==='practice'){PR.running?prFinish():(PR.done?null:prStart());return;}playing?stop():start();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rcv').hidden)closeRecv();else if(S.ed.open&&S.tab==='editor'&&$('setPanel').hidden)closeBuilder();return;}if(e.code==='Space'&&!e.target.closest('input,textarea,select,button,[role=button]')){e.preventDefault();if(!$('rcv').hidden){if(rcvPat)playing?stop():start();return;}if(S.tab==='sheets'){if(playing)stop();return;}if(S.tab==='practice'){PR.running?prFinish():(PR.done?null:prStart());return;}if(playing)stop();else if(canPlay())start();}});
 
 $('edName').addEventListener('input',e=>{S.ed.name=e.target.value;});
 $('heroAdd').addEventListener('click',()=>openBuilder());
@@ -1758,7 +1799,6 @@ $('mineAdd').addEventListener('click',()=>openBuilder());
 $('bClose').addEventListener('click',closeBuilder);
 $('bPlay').addEventListener('click',()=>playing?stop():start());
 $('builder').addEventListener('click',e=>{if(e.target===$('builder')) closeBuilder();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ed.open) closeBuilder();});
 $('edCancel').addEventListener('click',closeBuilder);
 $('shHeroAdd').addEventListener('click',newSheet);
 $('shAdd').addEventListener('click',newSheet);
@@ -1802,7 +1842,7 @@ async function shareLink(url,title,text){
 function shareSheet(sh){
   if(!sh.rows.length){toast(T[S.lang].sh.noRows);return;}
   const d={t:sh.title,m:sh.m,f:sh.ref?1:0,b:S.bpms[sh.m],r:sh.rows.map(x=>[x.res,x.s.replace(/>/g,''),x.name])};
-  shareLink(baseUrl()+'#s='+b64e(d),sh.title,T[S.lang].shr.msgSheet(sh.title));
+  shareLink(baseUrl()+'#s='+b64e(d),shTitle(sh),T[S.lang].shr.msgSheet(shTitle(sh)));
 }
 function sharePat(p){
   const d={n:p.name,m:p.m,r:+p.res,s:p.s,b:S.bpms[p.m]};
@@ -1817,7 +1857,7 @@ function readHash(){
     const d=b64d(h.slice(3));
     if(h[1]==='s'){
       const m=String(d.m); if(!Array.isArray(d.r)) throw 0;
-      const rows=d.r.map(x=>({res:+x[0],s:String(x[1]),name:String(x[2]||'').slice(0,40)})).filter(x=>okRow(m,x.res,x.s)).slice(0,60);
+      const rows=d.r.map(x=>({res:+x[0],s:String(x[1]),name:String(x[2]||'').slice(0,40)})).filter(x=>okRow(m,x.res,x.s)).slice(0,MAX_ROWS);
       if(!rows.length) throw 0;
       return {kind:'s',bpm:+d.b||0,sheet:{id:'view',title:String(d.t||T[S.lang].sh.newName).slice(0,50),m,ref:!!d.f,names:false,rows}};
     }
@@ -1829,7 +1869,7 @@ function readHash(){
 /* v1.40: a shared link opens at the sender's tempo (the metronome is ready) */
 function applyBpm(m,b){b=Math.max(40,Math.min(200,Math.round(+b)));if(!b)return;S.bpms[m]=b;if(S.sig===m)setBpm(b);else save();}
 function closeRecv(){if(playing)stop();rcvPat=null;rcvNow=null;$('rcv').hidden=true;$('rcvBox').innerHTML='';}
-function goTab(k){if(S.tab===k) return; if(playing) stop(); S.tab=k; if(k==='library'){S.level=1;normalizeLibrary();renderLibrary();} save(); renderText();}
+function goTab(k){if(S.tab===k) return; if(playing) stop(); S.tab=k; if(k==='library'){S.level=1;normalizeLibrary();renderLibrary();} save(); renderText(); refreshTab();}
 function saveRecvSheet(sh){
   const copy=JSON.parse(JSON.stringify(sh)); copy.id='s'+Date.now().toString(36);
   S.sheets.push(copy); shView=null; S.shOpen=copy.id; shPage=0; save();
@@ -1880,7 +1920,7 @@ if(STU){
   const tb=$('themeBtn');if(tb)tb.style.display='none';
   if(S.tab==='editor'||S.tab==='compare')S.tab='library';
   const cb=document.createElement('button');cb.id='stuCmp';cb.type='button';document.body.appendChild(cb);
-  const lbl=()=>{const t=T[S.lang].tabs;cb.textContent=S.tab==='compare'?t.library:t.compare};
+  const lbl=()=>{const t=T[S.lang].tabs;cb.textContent=S.tab==='compare'?t.library:t.compare};stuLbl=lbl;
   cb.addEventListener('click',()=>{goTab(S.tab==='compare'?'library':'compare');lbl()});
   document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTimeout(lbl,0)));
   setTimeout(lbl,0);
@@ -1909,6 +1949,7 @@ function applyA11(){
   document.querySelectorAll('.switch').forEach(b=>{set(b,'role','switch');set(b,'aria-checked',b.classList.contains('on')?'true':'false');});
   document.querySelectorAll('.row,.shcard').forEach(el=>{set(el,'role','button');set(el,'tabindex','0');const n=el.querySelector('.row-name,.shname b');if(n)set(el,'aria-label',n.textContent.replace(/\s+/g,' ').trim());});
   document.querySelectorAll('.pc[role=button]').forEach(el=>{set(el,'tabindex','0');const on=el.classList.contains('h'),d=el.querySelector('.ar').textContent==='↓'?a.down:a.up,c=el.querySelector('.ct').textContent;set(el,'aria-label',`${a.cell} ${c}, ${d}, ${on?a.hit:a.rest}`);set(el,'aria-pressed',on?'true':'false');});
+  document.querySelectorAll('.prsrc').forEach(el=>set(el,'tabindex','0'));
   document.querySelectorAll('.swdel').forEach(b=>set(b,'tabindex','0'));
   document.querySelectorAll('.pc:not([role=button]) .ar,.cell .ar').forEach(x=>set(x,'aria-hidden','true'));
   set($('setBtn'),'aria-expanded',$('setPanel').hidden?'false':'true');
