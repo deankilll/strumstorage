@@ -118,6 +118,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;ma
 .cell.rest .ar{opacity:.25}
 .cell.now{background:var(--cnow);color:var(--cnowfg);transform:translateY(-5px);z-index:2}
 .cell.now .ct{opacity:1}
+.cmphelp{position:relative;display:flex;justify-content:flex-end;margin-bottom:8px}
+.cmpq{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink2);font-size:1.125rem;font-weight:700;padding:0}
+.cmpq[aria-expanded=true]{background:var(--t6);border-color:var(--t6);color:#fff}
+/* v1.51: opens over the rows, so nothing moves */
+.note{position:absolute;top:50px;inset-inline-end:0;width:min(100%,540px);z-index:12;background:var(--t50);border:1.5px solid var(--t4);border-radius:18px;padding:12px 16px;color:var(--t8);font-size:0.875rem;line-height:1.6;box-shadow:0 14px 34px -12px rgba(38,33,92,.45)}
+.note p{margin:4px 0}
 /* library */
 .lib-filters{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .lvrow{display:flex;gap:6px;align-items:center}
@@ -433,7 +439,7 @@ button,[role=button],.pcard{touch-action:manipulation}
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.50</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.51</span></div>
       </div>
     </div>
   </header>
@@ -459,6 +465,7 @@ button,[role=button],.pcard{touch-action:manipulation}
   <div class="seg sigseg" id="sigSeg"><button data-sig="44">4/4</button><button data-sig="34">3/4</button><button data-sig="68">6/8</button></div>
 
   <section id="view-compare">
+    <div class="cmphelp"><button class="cmpq" id="cmpHelp" aria-expanded="false" aria-controls="cmpPop">?</button><div class="note" id="cmpPop" hidden></div></div>
     <div class="rows" id="rows"></div>
   </section>
 
@@ -551,6 +558,10 @@ const T = {
     rows68:[['פעמות','רבע מנוקד · 2 בתיבה'],['שמיניות','3 בפעמה'],['שש-עשריות','6 בפעמה']],
     levels34:{1:'ערכים ארוכים ושמיניות פשוטות',2:'סינקופות, טריולות ושאפל',3:'שש-עשריות'},
     rows34:[['חצאים מנוקדים','מכה אחת בתיבה'],['רבעים','מכה אחת בפעמה'],['שמיניות','2 בפעמה'],['טריולות','3 בפעמה'],['שש-עשריות','4 בפעמה']],
+    note44:['הפעמה לא משתנה. רק מספר המכות בתוכה גדל.','שמיניות: המספרים דאון, ה-& אפ. שש-עשריות: המספרים וה-& דאון, e ו-a אפ.','טריולות: היד מחליפה כיוון ברצף, לכן כל פעמה שנייה מתחילה באפ.'],
+    note34:['ב-3/4 יש שלוש פעמות בתיבה, והדגש על 1.','שמיניות: המספרים דאון, ה-& אפ. שש-עשריות: המספרים וה-& דאון, e ו-a אפ.','טריולות: היד מחליפה כיוון ברצף, לכן פעמה 2 מתחילה באפ.'],
+    note68:['ב-6/8 יש שתי פעמות, וכל אחת מתחלקת לשלוש שמיניות. זו אותה תחושה כמו טריולות ב-4/4.','היד מחליפה כיוון ברצף (DUDUDU), לכן פעמה 4 נופלת על אפ. המספר המודגש מסמן אותה, כדי שלא תיבלע.'],
+    help:'הסבר על המשקל',
     ed:{heroT:'צרו את הפריטה שלכם עכשיו',
       newT:'פריטה חדשה',editT:'עריכת פריטה',namePh:'שם הפריטה (לא חובה)',
       res:{'44':['שמיניות','שש-עשריות'],'34':['שמיניות','שש-עשריות'],'68':['שמיניות','שש-עשריות']},
@@ -593,6 +604,10 @@ const T = {
     rows68:[['Pulses','dotted quarter · 2 per bar'],['Eighths','3 per pulse'],['Sixteenths','6 per pulse']],
     levels34:{1:'Long notes and simple eighths',2:'Syncopation, triplets and shuffle',3:'Sixteenths'},
     rows34:[['Dotted halves','1 per bar'],['Quarters','1 per beat'],['Eighths','2 per beat'],['Triplets','3 per beat'],['Sixteenths','4 per beat']],
+    note44:['The beat stays the same. Only the number of strums inside it grows.','Eighths: numbers down, & up. Sixteenths: numbers and & down, e and a up.','Triplets: the hand keeps alternating, so every second beat starts with an up.'],
+    note34:['3/4 has three beats per bar, with the accent on 1.','Eighths: numbers down, & up. Sixteenths: numbers and & down, e and a up.','Triplets: the hand keeps alternating, so beat 2 starts with an up.'],
+    note68:['6/8 has two pulses, each split into three eighths. Same feel as triplets in 4/4.','The hand alternates continuously (DUDUDU), so beat 4 lands on an up. The bold number marks it so it does not get lost.'],
+    help:'About this meter',
     ed:{heroT:'Create your own pattern now',
       newT:'New pattern',editT:'Edit pattern',namePh:'Pattern name (optional)',
       res:{'44':['Eighths','Sixteenths'],'34':['Eighths','Sixteenths'],'68':['Eighths','Sixteenths']},
@@ -810,6 +825,8 @@ function renderText(){
   top.hidden=S.tab==='sheets';
   $('chips').hidden=S.tab!=='compare';
   $('tapBtn').textContent=t.tap;
+  $('cmpPop').innerHTML=t['note'+S.sig].map(p=>`<p>${p}</p>`).join('');
+  $('cmpHelp').setAttribute('aria-label',t.help);
   $('credit').textContent=t.credit;
   document.querySelectorAll('#sigSeg button').forEach(b=>b.classList.toggle('on',b.dataset.sig===S.sig));
   setPlayIcon();
@@ -1765,7 +1782,12 @@ $('prStop').addEventListener('click',()=>prFinish());
 $('langBtn').addEventListener('click',()=>{const was=playing;if(was)stop();S.lang=S.lang==='he'?'en':'he';save();if(PR.running)prFinish();renderText();renderRows();renderLibrary();renderEditor();renderSheets();});
 $('themeBtn').addEventListener('click',()=>{S.theme=S.theme==='dark'?'light':'dark';save();applyTheme();});
 function closeRowMenu(){if(shSel===null) return;shSel=null;$('shMenu').hidden=true;if(curSheet()) drawPreview(curSheet());}
-$('setBtn').addEventListener('click',e=>{e.stopPropagation();closeRowMenu();$('setPanel').hidden=!$('setPanel').hidden;});
+function setHelp(open){$('cmpPop').hidden=!open;$('cmpHelp').setAttribute('aria-expanded',String(open));}
+$('cmpHelp').addEventListener('click',e=>{e.stopPropagation();$('setPanel').hidden=true;setHelp($('cmpPop').hidden);});
+$('cmpPop').addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',()=>setHelp(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cmpPop').hidden){setHelp(false);$('cmpHelp').focus();}});
+$('setBtn').addEventListener('click',e=>{e.stopPropagation();closeRowMenu();setHelp(false);$('setPanel').hidden=!$('setPanel').hidden;});
 $('setPanel').addEventListener('click',e=>e.stopPropagation());
 document.addEventListener('click',()=>{$('setPanel').hidden=true;});
 /* patterns made in a sheet show in the editor, and the other way round */
@@ -1878,7 +1900,7 @@ function showRecv(got){
   const r=T[S.lang].shr, box=$('rcvBox');
   if(got.kind==='bad'){toast(r.bad);return;}
   if(playing) stop();
-  $('setPanel').hidden=true; closeRowMenu();
+  $('setPanel').hidden=true; closeRowMenu(); setHelp(false);
   if(got.kind==='s'){
     const sh=got.sheet, t=T[S.lang].sh;
     if(got.bpm) applyBpm(sh.m,got.bpm);
