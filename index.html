@@ -439,6 +439,32 @@ button,[role=button],.pcard{touch-action:manipulation}
 .lestep button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;padding:0}
 .lestep b{min-width:72px;text-align:center;font-size:1.0625rem;color:var(--ink)}
 .rcvbox .lestep{justify-content:center}
+
+/* v1.53 student mode: a short practice screen with the start button always in view */
+.shnm{display:flex;align-items:baseline;gap:8px;min-width:0}.shnm b{min-width:0}
+.shname .shdt,.prchip .shdt{flex:none;font-size:.8125rem;font-weight:400}
+.stu .prset{max-width:560px;margin:0 auto;gap:10px}
+.stu .prset>.prsec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-content:center}
+.stu .prset>.prsec>b{align-self:end}.stu .prset>.prsec>b:nth-last-child(2),.stu .prset>.prsec>b:has(+.prseg+.stepper){grid-row:1/3;align-self:center}
+.stu .prset>.prsec>.prseg{grid-column:2;grid-row:1/3}
+.stu .prset>.prsec>.prunit{grid-column:1;grid-row:2;margin:0;text-align:start}
+.stu .prset>.prsec>.stepper{grid-column:1/3;margin-top:8px}
+.stu .prset>.prseg button{flex:1 1 auto;padding:0 4px}
+.prpick{display:flex;align-items:center;justify-content:center;gap:10px}
+.prpick>b{font-size:.875rem;color:var(--ink2)}
+.prpick .prchips{justify-content:center;min-width:0}
+.prpick .prchip{min-width:52px;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.prpick .prchip>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prpick .prchip.on{background:var(--pkd);border-color:var(--pkd)}
+.prpick .sm{font-size:.875rem;color:var(--mut)}
+.prmore{scroll-margin-bottom:160px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;width:100%;min-height:48px;padding:8px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:start}
+.prmore>b{font-size:1rem}.prmore>b::after{content:"▾";display:inline-block;margin-inline-start:8px;color:var(--mut)}
+.prmore[aria-expanded=true]>b::after{transform:rotate(180deg)}
+.prmore>span{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+.prmore i{font-style:normal;font-size:.8125rem;font-weight:700;color:#fff;background:var(--pkd);border-radius:99px;padding:3px 10px}
+.prgo{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:8px 0}
+.prgo .prstart{width:100%}
+@media(max-width:640px){.prgo{bottom:calc(69px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -453,7 +479,7 @@ button,[role=button],.pcard{touch-action:manipulation}
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.52</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.53</span></div>
       </div>
     </div>
   </header>
@@ -593,7 +619,7 @@ const T = {
       ramp:'טמפו עולה',rampStep:'קפיצה אחרי כל סבב',rampCap:'עד',start:'התחל תרגול',empty:'בחרו לפחות מקור אחד עם פריטות',
       count:'ספירה',bar:'תיבה',round:(a,b)=>b?`סבב ${a}/${b}`:`סבב ${a}`,left:t=>`נותרו ${t}`,next:'הבאה',endLbl:'סוף התרגול',
       shuffle:'סדר מעורבב',chords:'אקורדים',chPh:'',chEvery:'אקורד כל',chRates:{0.5:'חצי תיבה',1:'תיבה',2:'2 תיבות',x:'אחר'},chBarBtn:'| תיבה חדשה',chBad:t=>`לא זיהיתי: ${t}`,chNone:'כתבו לפחות אקורד אחד',chNext:'הבא',
-      doneT:'כל הכבוד!',time:'זמן',played:'פריטות',rounds:'סבבים',tempo:'טמפו',again:'שוב',settings:'הגדרות',srcLbl:{lib:'מחסן',sheet:'דף',rnd:'רנדומלית',mine:'שלי'}},
+      doneT:'כל הכבוד!',time:'זמן',played:'פריטות',rounds:'סבבים',tempo:'טמפו',again:'שוב',settings:'הגדרות',more:'עוד אפשרויות',srcLbl:{lib:'מחסן',sheet:'דף',rnd:'רנדומלית',mine:'שלי'}},
     sh:{heroT:'הרכיבו דף פריטות',
       mine:'הדפים שלי',newName:'דף פריטות',back:'→ הדפים',namePh:'שם הדף',ref:'שורת דוגמה לכל חלוקה',names:'שמות הפריטות',
       fromLib:'+ מהספרייה',fromMine:'+ מהפריטות שלי',rnd:'+ רנדומלית',done:'סיום',all:'הכל',
@@ -603,7 +629,7 @@ const T = {
       sigLocked:'אפשר לשנות משקל רק בדף ריק',div:{'44':{1:'רבעים',2:'שמיניות',3:'טריולות',4:'שש-עשריות'},'34':{1:'רבעים',2:'שמיניות',3:'טריולות',4:'שש-עשריות'},'68':{3:'שמיניות',6:'שש-עשריות'}},
       rndRes:{'44':[[2,'שמיניות'],[4,'שש-עשריות']],'34':[[2,'שמיניות'],[4,'שש-עשריות']],'68':[[3,'שמיניות'],[6,'שש-עשריות']]},footer:'StrumStorage · נוצר על ידי דין קילשטיין',
       noRows:'הוסיפו לפחות פריטה אחת',failed:'הייצוא לא הצליח',
-      srcs:{lib:'מחסן',mine:'שלי',rnd:'רנדומלית',new:'+ חדשה'},newRow:'חדשה',addToSheet:'הוסף לדף',up:'↑ למעלה',down:'↓ למטה',hint:'לחיצה על פריטה בדף: נגינה, הזזה או מחיקה',hintView:'לחיצה על פריטה בדף מנגנת אותה',pdf:'PDF ⤓',play:'▶ נגן',stopRow:'■ עצור',share:'שתף',viewT:'קיבלת דף · עדיין לא נשמר אצלך'},
+      srcs:{lib:'מחסן',mine:'שלי',rnd:'רנדומלית',new:'+ חדשה'},newRow:'חדשה',addToSheet:'הוסף לדף',up:'↑ למעלה',down:'↓ למטה',hint:'לחיצה על פריטה בדף: נגינה, הזזה או מחיקה',hintView:'לחיצה על פריטה בדף מנגנת אותה',pdf:'PDF ⤓',play:'▶ נגן',stopRow:'■ עצור',share:'שתף',viewT:'קיבלת דף · עדיין לא נשמר אצלך',replQ:'להחליף את הדף הקיים?',repl:'החלפה',asNew:'דף חדש'},
     shr:{copied:'הקישור הועתק',gotSheet:'קיבלת דף פריטות',gotPat:'קיבלת פריטה',save:'שמור אצלי',view:'רק להציג',close:'סגור',savedSheet:'הדף נשמר אצלך',savedPat:'הפריטה נשמרה ב"הפריטות שלי"',already:'הפריטה הזו כבר שמורה אצלך',bad:'הקישור לא תקין',msgSheet:t=>`דף פריטות: ${t}`,msgPat:t=>`פריטה: ${t}`},
     soonEd:['העורך בדרך','בניית פריטה משלכם תגיע בגרסה הבאה.'],
     credit:'נוצר על ידי דין קילשטיין'},
@@ -639,7 +665,7 @@ const T = {
       ramp:'Rising tempo',rampStep:'Step after each round',rampCap:'Up to',start:'Start practice',empty:'Pick at least one source with patterns',
       count:'Count-in',bar:'Bar',round:(a,b)=>b?`Round ${a}/${b}`:`Round ${a}`,left:t=>`${t} left`,next:'Next',endLbl:'End of practice',
       shuffle:'Shuffle',chords:'Chords',chPh:'',chEvery:'Chord every',chRates:{0.5:'Half bar',1:'Bar',2:'2 bars',x:'Other'},chBarBtn:'| New bar',chBad:t=>`Not recognized: ${t}`,chNone:'Write at least one chord',chNext:'Next',
-      doneT:'Well done!',time:'Time',played:'Patterns',rounds:'Rounds',tempo:'Tempo',again:'Again',settings:'Settings',srcLbl:{lib:'Library',sheet:'Sheet',rnd:'Random',mine:'Mine'}},
+      doneT:'Well done!',time:'Time',played:'Patterns',rounds:'Rounds',tempo:'Tempo',again:'Again',settings:'Settings',more:'More options',srcLbl:{lib:'Library',sheet:'Sheet',rnd:'Random',mine:'Mine'}},
     sh:{heroT:'Build a pattern sheet',
       mine:'My sheets',newName:'Pattern sheet',back:'← Sheets',namePh:'Sheet name',ref:'Example row per division',names:'Pattern names',
       fromLib:'+ From library',fromMine:'+ From my patterns',rnd:'+ Random',done:'Done',all:'All',
@@ -649,7 +675,7 @@ const T = {
       sigLocked:'The meter can change only on an empty sheet',div:{'44':{1:'Quarters',2:'Eighths',3:'Triplets',4:'Sixteenths'},'34':{1:'Quarters',2:'Eighths',3:'Triplets',4:'Sixteenths'},'68':{3:'Eighths',6:'Sixteenths'}},
       rndRes:{'44':[[2,'Eighths'],[4,'Sixteenths']],'34':[[2,'Eighths'],[4,'Sixteenths']],'68':[[3,'Eighths'],[6,'Sixteenths']]},footer:'StrumStorage · by Dean Kilstein',
       noRows:'Add at least one pattern',failed:'Export failed',
-      srcs:{lib:'Library',mine:'Mine',rnd:'Random',new:'+ New'},newRow:'New',addToSheet:'Add to sheet',up:'↑ Up',down:'↓ Down',hint:'Tap a pattern on the page to play, move or delete it',hintView:'Tap a pattern on the page to play it',pdf:'PDF ⤓',play:'▶ Play',stopRow:'■ Stop',share:'Share',viewT:'You got a sheet · not saved yet'},
+      srcs:{lib:'Library',mine:'Mine',rnd:'Random',new:'+ New'},newRow:'New',addToSheet:'Add to sheet',up:'↑ Up',down:'↓ Down',hint:'Tap a pattern on the page to play, move or delete it',hintView:'Tap a pattern on the page to play it',pdf:'PDF ⤓',play:'▶ Play',stopRow:'■ Stop',share:'Share',viewT:'You got a sheet · not saved yet',replQ:'Replace the existing sheet?',repl:'Replace',asNew:'New sheet'},
     shr:{copied:'Link copied',gotSheet:'You got a pattern sheet',gotPat:'You got a pattern',save:'Save to my app',view:'Just view',close:'Close',savedSheet:'Sheet saved',savedPat:'Saved to "My patterns"',already:'You already have this pattern',bad:'Invalid link',msgSheet:t=>`Pattern sheet: ${t}`,msgPat:t=>`Pattern: ${t}`},
     soonEd:['Editor coming','Building your own pattern arrives in the next version.'],
     credit:'Created by Dean Kilstein'}
@@ -770,23 +796,29 @@ function cellInfo(sig,n,b,i){
 }
 
 const S = {lang:'he',sig:'44',bpms:{44:80,34:90,68:160},active:3,tab:'compare',theme:null,level:0,pat:4,mine:[],ed:null,minePat:null,sheets:[],shOpen:null};
-try{Object.assign(S,JSON.parse(localStorage.getItem('strumstorage.v1')||'{}'));}catch(e){}
+const STU=new URLSearchParams(location.search).has('student');
+/* v1.53: with ?student=1&sid=<id> each student gets a separate storage. The first time it starts as a copy of what the device already has; the old key stays as it is */
+const OLD_KEY='strumstorage.v1';
+const SID=(()=>{const v=new URLSearchParams(location.search).get('sid');return STU&&v&&/^[A-Za-z0-9_-]{4,40}$/.test(v)?v:'';})();
+const KEY=SID?OLD_KEY+'.s.'+SID:OLD_KEY;
+if(SID) try{const old=localStorage.getItem(OLD_KEY);if(old&&localStorage.getItem(KEY)===null) localStorage.setItem(KEY,old);}catch(e){}
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||localStorage.getItem(OLD_KEY)||'{}'));}catch(e){}
 const LANG_Q=(()=>{const q=new URLSearchParams(location.search).get('lang');return q==='he'||q==='en'?q:null})(),LANG_KEPT=S.lang;if(LANG_Q)S.lang=LANG_Q; // v1.44: the student page sets the language; it is not saved
 S.tab='library'; S.shOpen=null; /* the app always opens on the pattern storage */
 S.bpms=Object.assign({44:80,34:90,68:160},S.bpms||{});
 if(!ROWS[S.sig]) S.sig='44';
 if(!S.theme) S.theme=document.documentElement.dataset.theme||'light';
 if(!Array.isArray(S.mine)) S.mine=[];
-const STU=new URLSearchParams(location.search).has('student'),TH_KEPT=S.theme;if(STU)S.theme='dark'; // v1.45: student mode is always dark and never saves it
+const TH_KEPT=S.theme;if(STU)S.theme='dark'; // v1.45: student mode is always dark and never saves it
 /* v1.52: LES = opened from a lesson (a ready practice or one pattern). Until it is closed nothing is written to the storage */
 let LES=null, noSave=false;
-const BOOT_RAW=(()=>{try{return localStorage.getItem('strumstorage.v1')}catch(e){return null}})();
+const BOOT_RAW=(()=>{try{return localStorage.getItem(KEY)}catch(e){return null}})();
 let lastRaw=null; /* what this tab last wrote; null when saving failed */
-function save(){if(noSave) return;try{const raw=JSON.stringify((LANG_Q||STU)?{...S,...(LANG_Q?{lang:LANG_KEPT}:{}),...(STU?{theme:TH_KEPT}:{})}:S);localStorage.setItem('strumstorage.v1',raw);lastRaw=raw;}catch(e){lastRaw=null;}}
+function save(){if(noSave) return;try{const raw=JSON.stringify((LANG_Q||STU)?{...S,...(LANG_Q?{lang:LANG_KEPT}:{}),...(STU?{theme:TH_KEPT}:{})}:S);localStorage.setItem(KEY,raw);lastRaw=raw;}catch(e){lastRaw=null;}}
 /* v1.47: patterns and sheets saved in another open tab are taken in, so the next save here does not erase them */
 function syncStore(){
   if(!lastRaw||LES) return;
-  let raw=null,d; try{raw=localStorage.getItem('strumstorage.v1');if(!raw||raw===lastRaw) return;d=JSON.parse(raw);}catch(e){return;}
+  let raw=null,d; try{raw=localStorage.getItem(KEY);if(!raw||raw===lastRaw) return;d=JSON.parse(raw);}catch(e){return;}
   if(!d||!Array.isArray(d.mine)||!Array.isArray(d.sheets)) return;
   lastRaw=raw;
   if(JSON.stringify([d.mine,d.sheets])===JSON.stringify([S.mine,S.sheets])) return;
@@ -794,7 +826,7 @@ function syncStore(){
   if(playing&&!canPlay()) stop();
   renderEditor(); renderSheets(); if(S.tab==='practice') renderPractice();
 }
-window.addEventListener('storage',e=>{if(e.key==='strumstorage.v1') syncStore();});
+window.addEventListener('storage',e=>{if(e.key===KEY) syncStore();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) syncStore();});
 window.addEventListener('pageshow',e=>{if(e.persisted) syncStore();});
 
@@ -1175,6 +1207,7 @@ function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('sho
 if(!Array.isArray(S.sheets)) S.sheets=[];
 let shPick=null, shPage=0, shPages=[];
 let shPlay=null, shPlayPat=null; /* the sheet row now playing */
+let shNamed=null; /* v1.53 student mode: the sheet made or renamed since it was opened */
 let shView=null; /* a received sheet shown without saving */
 const MAX_ROWS=500;
 const shTitle=sh=>String(sh.title||'').trim()||T[S.lang].sh.newName;
@@ -1182,6 +1215,27 @@ const curSheet=()=>shView||S.sheets.find(x=>x.id===S.shOpen)||null;
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
 function arrowsOf(s){return s.split(' ').map(g=>[...g.replace(/>/g,'')].map(c=>c==='D'?'↓':c==='U'?'↑':'·').join('')).join('  ');}
 function groupRows(sh){sh.names=false;sh.rows=sh.rows.map((r,i)=>[r,i]).sort((a,b)=>a[0].res-b[0].res||a[1]-b[1]).map(x=>x[0]);}
+/* v1.53 student mode: newest sheet first (they are stored in the order they were saved); a name that repeats gets its date, which is in the id */
+const shOrder=l=>STU?l.slice().reverse():l;
+function shWhen(sh){const n=/^s[0-9a-z]{8}/.test(sh.id)?parseInt(sh.id.slice(1,9),36):0;return n>1.6e12&&n<Date.now()+864e5?new Date(n):null;}
+function shDate(sh,list){
+  if(!STU) return '';
+  const day=x=>{const d=shWhen(x);return d?d.toLocaleDateString(S.lang==='he'?'he-IL':'en-GB',{day:'numeric',month:'numeric',year:'2-digit'}):'';};
+  const twins=list.filter(x=>x!==sh&&shTitle(x)===shTitle(sh)), d=day(sh);
+  if(!twins.length||!d) return '';
+  return d+(twins.some(x=>day(x)===d)?' '+shWhen(sh).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'');
+}
+const shDateTag=(sh,list)=>{const d=shDate(sh,list);return d?` <bdi class="shdt" dir="ltr">${d}</bdi>`:'';};
+/* v1.53 student mode: a saved sheet with the same name and meter */
+const shTwin=sh=>STU?shOrder(S.sheets).find(x=>x.id!==sh.id&&x.m===sh.m&&x.rows.length&&shTitle(x)===shTitle(sh)):null;
+function askReplace(sh,onRepl,onNew){
+  const t=T[S.lang].sh, box=$('rcvBox');
+  box.innerHTML=`<h3>${t.replQ}</h3><div class="sub"></div><div class="col"><button class="btn pri" id="shRepl">${t.repl}</button><button class="btn" id="shAsNew">${t.asNew}</button></div>`;
+  box.querySelector('.sub').textContent=`"${shTitle(sh)}" · ${SIGL[sh.m]}`;
+  $('shRepl').addEventListener('click',()=>{closeRecv();onRepl();});
+  $('shAsNew').addEventListener('click',()=>{closeRecv();onNew();});
+  $('rcv').hidden=false;
+}
 function renderSheets(){
   if(playing&&shPlay!==null) stop();
   const t=T[S.lang].sh, sh=curSheet();
@@ -1192,9 +1246,9 @@ function renderSheets(){
     $('shHero').hidden=S.sheets.length>0; $('shMineWrap').hidden=!S.sheets.length;
     $('shTitle').innerHTML=`${esc(t.mine)}<span>${S.sheets.length}</span>`;
     const L=$('shList'); L.innerHTML='';
-    S.sheets.forEach(x=>{
+    shOrder(S.sheets).forEach(x=>{
       const wrap=document.createElement('div'); wrap.className='swipe';
-      wrap.innerHTML=`<button class="swdel">${t.del}</button><div class="shcard"><div class="shname"><b></b><span>${SIGL[x.m]} · ${t.rows(x.rows.length)}</span></div><span class="chev">${S.lang==='he'?'‹':'›'}</span></div>`;
+      wrap.innerHTML=`<button class="swdel">${t.del}</button><div class="shcard"><div class="shname">${STU?`<div class="shnm"><b></b>${shDateTag(x,S.sheets)}</div>`:'<b></b>'}<span>${SIGL[x.m]} · ${t.rows(x.rows.length)}</span></div><span class="chev">${S.lang==='he'?'‹':'›'}</span></div>`;
       const el=wrap.querySelector('.shcard'); el.querySelector('b').textContent=shTitle(x);
       let x0=null,y0=0,dx=0,drag=false;
       const setOpen=o=>{document.querySelectorAll('.swipe.open').forEach(w=>{if(w!==wrap)w.classList.remove('open');});wrap.classList.toggle('open',o);el.style.transform='';};
@@ -1452,19 +1506,20 @@ async function exportSheet(){
 function newSheet(){
   const t=T[S.lang].sh;
   const sh={id:'s'+Date.now().toString(36),title:freeName(t.newName,S.sheets.map(x=>x.title)),m:S.sig,ref:true,names:false,rows:[]};
-  S.sheets.push(sh); S.shOpen=sh.id; shPick=null; shPage=0; save(); renderSheets(); window.scrollTo({top:0});
+  S.sheets.push(sh); S.shOpen=sh.id; if(STU){S.pr.sheetId=sh.id;shNamed=sh.id;} shPick=null; shPage=0; save(); renderSheets(); window.scrollTo({top:0});
 }
 
 /* ---------- practice ---------- */
 const PR_DEF={src:{lib:true,sheet:false,rnd:false,mine:false},lvs:[1],sheetId:null,rndRes:{'44':[2],'34':[2],'68':[3]},every:4,mode:'rounds',rounds:3,minutes:10,ramp:false,step:5,cap:120,chOn:false,chText:'',chRate:1,shuffle:false};
-S.pr=Object.assign(JSON.parse(JSON.stringify(PR_DEF)),S.pr||{});
+S.pr=Object.assign(JSON.parse(JSON.stringify(PR_DEF)),S.pr||(STU?{every:1,mode:'minutes',minutes:5}:{})); /* v1.53: a new student starts with a pattern per bar, 5 minutes */
 S.pr.rndRes=Object.assign({'44':[2],'34':[2],'68':[3]},S.pr.rndRes); /* settings saved before 3/4 existed */
 if(S.pr.chText==='G D Em C') S.pr.chText='';
 if(!S.pr.shufV2){S.pr.shuffle=false;S.pr.shufV2=true;}
 let PR={running:false};
+let prMore=false; /* student mode: "more options" is open */
 let prCellEls=[], prNow=null, prClockT=null, prWake=null;
 /* the chosen sheet, or the first one when the choice belongs to another meter (the choice itself is kept) */
-function prSheet(){const l=S.sheets.filter(x=>x.m===S.sig&&x.rows.length);return l.find(x=>x.id===S.pr.sheetId)||l[0]||null;}
+function prSheet(){const l=shOrder(S.sheets.filter(x=>x.m===S.sig&&x.rows.length));return l.find(x=>x.id===S.pr.sheetId)||l[0]||null;}
 function prPool(){
   const m=S.sig, o=S.pr, lang=S.lang==='he'?0:1, t=T[S.lang].pr, pool=[];
   if(LES&&LES.sheet) return LES.sheet.rows.map((r,k)=>({res:r.res,cells:parsePat(r.s),name:r.name||T[S.lang].sh.rowLabel(k+1),tag:LES.sheet.title}));
@@ -1501,55 +1556,69 @@ function renderPractice(){
   if(LES&&LES.sheet){renderLesson();return;}
   const t=T[S.lang].pr, o=S.pr, m=S.sig;
   const lvs=[...new Set(PATS.filter(p=>p.m===m).map(p=>p.lv))].sort();
-  const sheets=S.sheets.filter(x=>x.m===m&&x.rows.length);
+  const sheets=shOrder(S.sheets.filter(x=>x.m===m&&x.rows.length));
   const curSh=prSheet();
   const divs=T[S.lang].sh.rndRes[m];
-  let h=`<div class="prset"><h2>${t.title}</h2>
-  <div class="prsec"><b>${t.sources}</b><div class="prsrcs">`;
   const mineN=S.mine.filter(p=>p.m===m).length;
   const opt=(k,inner,summary)=>`<div class="prsrc${o.src[k]?' on':''}" data-src="${k}" role="button"><span class="ck">✓</span><b>${t.src[k]}</b>${o.src[k]&&inner?`<div class="opts">${inner}</div>`:`<span class="sm">${summary}</span>`}</div>`;
-  h+=opt('lib',lvs.map(l=>`<button class="${o.lvs.includes(l)?'on':''}" data-lv="${l}">${l}</button>`).join(''),o.lvs.length?`${t.levels} ${o.lvs.slice().sort().join(', ')}`:t.levels);
-  h+=opt('sheet',sheets.map(x=>`<button class="${x===curSh?'on':''}" data-sheet="${esc(x.id)}">${esc(shTitle(x))}</button>`).join(''),sheets.length?t.sheetsN(sheets.length):t.noSheets);
-  h+=opt('rnd',divs.map(([r,n])=>`<button class="${(o.rndRes[m]||[]).includes(r)?'on':''}" data-rr="${r}">${n}</button>`).join(''),'');
-  h+=opt('mine','',t.mineN(mineN));
-  h+=`</div>
-  <div class="prcard"><div class="prrow"><b>${t.shuffle}</b><button class="switch${o.shuffle?' on':''}" id="prShuf" aria-label="${t.shuffle}"></button></div></div>
-  <div class="prsec"><b>${t.every}</b><div class="prseg">${[1,2,4,8].map(n=>`<button class="${o.every===n?'on':''}" data-every="${n}">${n}</button>`).join('')}</div><div class="prunit">${t.bars}</div></div>
+  const cls=STU?'prchip ':'', on=x=>`class="${cls}${x?'on':''}"`;
+  const lvBtns=lvs.map(l=>`<button ${on(o.lvs.includes(l))} data-lv="${l}">${l}</button>`).join('');
+  const shBtns=sheets.map(x=>`<button ${on(x===curSh)} data-sheet="${esc(x.id)}">${STU?`<span>${esc(shTitle(x))}</span>${shDateTag(x,sheets)}`:esc(shTitle(x))}</button>`).join('');
+  const rrBtns=divs.map(([r,n])=>`<button ${on((o.rndRes[m]||[]).includes(r))} data-rr="${r}">${n}</button>`).join('');
+  const srcs=`<div class="prsec"><b>${t.sources}</b><div class="prsrcs">`+opt('lib',lvBtns,o.lvs.length?`${t.levels} ${o.lvs.slice().sort().join(', ')}`:t.levels)
+    +opt('sheet',shBtns,sheets.length?t.sheetsN(sheets.length):t.noSheets)+opt('rnd',rrBtns,'')+opt('mine','',t.mineN(mineN))+'</div>';
+  const shuf=`<div class="prcard"><div class="prrow"><b>${t.shuffle}</b><button class="switch${o.shuffle?' on':''}" id="prShuf" aria-label="${t.shuffle}"></button></div></div>`;
+  let len=`<div class="prsec"><b>${t.every}</b><div class="prseg">${[1,2,4,8].map(n=>`<button class="${o.every===n?'on':''}" data-every="${n}">${n}</button>`).join('')}</div><div class="prunit">${t.bars}</div></div>
   <div class="prsec"><b>${t.duration}</b><div class="prseg">${['rounds','minutes','endless'].map(k=>`<button class="${o.mode===k?'on':''}" data-mode="${k}">${t.dur[k]}</button>`).join('')}</div>`;
-  if(o.mode==='rounds') h+=`<div class="stepper"><button data-st="rounds" data-d="-1">−</button><b>${t.roundsN(o.rounds)}</b><button data-st="rounds" data-d="1">+</button></div>`;
-  if(o.mode==='minutes') h+=`<div class="stepper"><button data-st="minutes" data-d="-1">−</button><b>${t.minutesN(o.minutes)}</b><button data-st="minutes" data-d="1">+</button></div>`;
-  h+=`</div>
-  <div class="prcard"><div class="prrow"><b>${t.ramp}</b><button class="switch${o.ramp?' on':''}" id="prRamp" aria-label="${t.ramp}"></button></div>`;
-  if(o.ramp) h+=`<div class="prrow"><span>${t.rampStep}</span><div class="mini-step"><button data-st="step" data-d="-1">−</button><b dir="ltr">+${o.step}</b><button data-st="step" data-d="1">+</button></div></div>
+  if(o.mode==='rounds') len+=`<div class="stepper"><button data-st="rounds" data-d="-1">−</button><b>${t.roundsN(o.rounds)}</b><button data-st="rounds" data-d="1">+</button></div>`;
+  if(o.mode==='minutes') len+=`<div class="stepper"><button data-st="minutes" data-d="-1">−</button><b>${t.minutesN(o.minutes)}</b><button data-st="minutes" data-d="1">+</button></div>`;
+  len+='</div>';
+  let extra=`<div class="prcard"><div class="prrow"><b>${t.ramp}</b><button class="switch${o.ramp?' on':''}" id="prRamp" aria-label="${t.ramp}"></button></div>`;
+  if(o.ramp) extra+=`<div class="prrow"><span>${t.rampStep}</span><div class="mini-step"><button data-st="step" data-d="-1">−</button><b dir="ltr">+${o.step}</b><button data-st="step" data-d="1">+</button></div></div>
   <div class="prrow"><span>${t.rampCap}</span><div class="mini-step"><button data-st="cap" data-d="-5">−</button><b dir="ltr">${o.cap} BPM</b><button data-st="cap" data-d="5">+</button></div></div>`;
-  h+=`</div>`;
+  extra+=`</div>`;
   const ch=parseChords(o.chText);
-  h+=`<div class="prcard"><div class="prrow"><b>${t.chords}</b><button class="switch${o.chOn?' on':''}" id="prChOn" aria-label="${t.chords}"></button></div>`;
-  if(o.chOn) h+=`<input class="edname chin" id="prChText" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t.chPh}">
+  extra+=`<div class="prcard"><div class="prrow"><b>${t.chords}</b><button class="switch${o.chOn?' on':''}" id="prChOn" aria-label="${t.chords}"></button></div>`;
+  if(o.chOn) extra+=`<input class="edname chin" id="prChText" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${t.chPh}">
     <div class="prerr" id="prChErr">${ch.bad.length?esc(t.chBad(ch.bad.join(' '))):''}</div>
     <div class="prrow"><span>${t.chEvery}</span></div>
     <div class="prseg">${[0.5,1,2,'x'].map(r=>`<button class="${o.chRate===r?'on':''}" data-chr="${r}">${t.chRates[r]}</button>`).join('')}</div>`;
-  if(o.chOn&&o.chRate==='x') h+=`<div class="prrow" style="justify-content:center"><button class="btn sm" id="prChBar">${t.chBarBtn}</button></div>`;
-  h+=`</div><button class="prstart" id="prGo">▶ ${t.start}</button></div>`;
+  if(o.chOn&&o.chRate==='x') extra+=`<div class="prrow" style="justify-content:center"><button class="btn sm" id="prChBar">${t.chBarBtn}</button></div>`;
+  extra+='</div>';
+  const go=`<button class="prstart" id="prGo">▶ ${t.start}</button>`;
+  let h=`<div class="prset"><h2>${t.title}</h2>`;
+  if(!STU) h+=srcs+shuf+len+extra+go;
+  else{
+    /* v1.53 student mode: one source at a time, and the rest behind "more options", which shows what is on */
+    const lit=[o.shuffle&&t.shuffle,o.ramp&&t.ramp,o.chOn&&t.chords].filter(Boolean);
+    h+=`<div class="prseg" role="group" aria-label="${t.sources}">${['lib','sheet','rnd','mine'].map(k=>`<button class="${o.src[k]?'on':''}" data-src="${k}">${t.src[k]}</button>`).join('')}</div>`;
+    if(o.src.lib) h+=`<div class="prpick"><b>${t.levels}</b><div class="prchips">${lvBtns}</div></div>`;
+    if(o.src.sheet) h+=`<div class="prpick"><div class="prchips">${shBtns||`<span class="sm">${t.noSheets}</span>`}</div></div>`;
+    if(o.src.rnd) h+=`<div class="prpick"><div class="prchips">${rrBtns}</div></div>`;
+    if(o.src.mine) h+=`<div class="prpick"><div class="prchips"><span class="sm">${t.mineN(mineN)}</span></div></div>`;
+    h+=len+`<button class="prmore" id="prMore" aria-expanded="${prMore}"><b>${t.more}</b><span>${lit.map(x=>`<i>${x}</i>`).join('')}</span></button>`+(prMore?shuf+extra:'')+`<div class="prgo">${go}</div>`;
+  }
+  h+='</div>';
   const W=$('prSetup'); W.innerHTML=h;
   const upd=()=>{save();renderPractice();};
-  W.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{o.src[b.dataset.src]=!o.src[b.dataset.src];upd();}));
+  W.querySelectorAll('[data-src]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.src;if(STU) Object.keys(o.src).forEach(x=>o.src[x]=x===k);else o.src[k]=!o.src[k];upd();}));
   W.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const l=+b.dataset.lv;o.lvs=o.lvs.includes(l)?o.lvs.filter(x=>x!==l):[...o.lvs,l];upd();}));
   W.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();o.sheetId=b.dataset.sheet;upd();}));
   W.querySelectorAll('[data-rr]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const r=+b.dataset.rr,a=o.rndRes[m]||[];o.rndRes[m]=a.includes(r)?a.filter(x=>x!==r):[...a,r];upd();}));
   W.querySelectorAll('[data-every]').forEach(b=>b.addEventListener('click',()=>{o.every=+b.dataset.every;upd();}));
   W.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{o.mode=b.dataset.mode;upd();}));
   W.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.st,d=+b.dataset.d,lim={rounds:[1,20],minutes:[1,60],step:[1,20],cap:[45,200]}[k];o[k]=Math.max(lim[0],Math.min(lim[1],o[k]+d));upd();}));
-  $('prRamp').addEventListener('click',()=>{o.ramp=!o.ramp;if(o.ramp&&o.cap<=curBpm())o.cap=Math.min(200,curBpm()+40);upd();});
-  $('prShuf').addEventListener('click',()=>{o.shuffle=!o.shuffle;upd();});
-  $('prChOn').addEventListener('click',()=>{o.chOn=!o.chOn;upd();});
+  if($('prMore')) $('prMore').addEventListener('click',()=>{prMore=!prMore;renderPractice();$('prMore').focus();});
+  if($('prRamp')) $('prRamp').addEventListener('click',()=>{o.ramp=!o.ramp;if(o.ramp&&o.cap<=curBpm())o.cap=Math.min(200,curBpm()+40);upd();});
+  if($('prShuf')) $('prShuf').addEventListener('click',()=>{o.shuffle=!o.shuffle;upd();});
+  if($('prChOn')) $('prChOn').addEventListener('click',()=>{o.chOn=!o.chOn;upd();});
   if($('prChText')){
     $('prChText').value=o.chText;
     $('prChText').addEventListener('input',e=>{o.chText=e.target.value;save();const c=parseChords(o.chText);$('prChErr').textContent=c.bad.length?t.chBad(c.bad.join(' ')):'';});
   }
   W.querySelectorAll('[data-chr]').forEach(b=>b.addEventListener('click',()=>{o.chRate=b.dataset.chr==='x'?'x':+b.dataset.chr;upd();}));
   if($('prChBar')) $('prChBar').addEventListener('click',()=>{const i=$('prChText');o.chText=(o.chText.replace(/\s+$/,'')+' | ').replace(/^\s*\|\s*/,'');i.value=o.chText;save();i.focus();});
-  $('prGo').addEventListener('click',prStart);
+  $('prGo').addEventListener('click',()=>{if(STU&&o.chOn&&!prMore&&!parseChords(o.chText).ok.length){prMore=true;renderPractice();}prStart();});
 }
 /* v1.52: the practice of a lesson, ready to start */
 function tempoStep(){const t=T[S.lang].les;return `<div class="lestep" dir="ltr"><button data-bpm="-5" aria-label="${t.tempo}: ${t.less}">−</button><b id="lesBpm" aria-live="polite">${curBpm()} BPM</b><button data-bpm="5" aria-label="${t.tempo}: ${t.more}">+</button></div>`;}
@@ -1858,10 +1927,14 @@ $('builder').addEventListener('click',e=>{if(e.target===$('builder')) closeBuild
 $('edCancel').addEventListener('click',closeBuilder);
 $('shHeroAdd').addEventListener('click',newSheet);
 $('shAdd').addEventListener('click',newSheet);
-$('shBack').addEventListener('click',()=>{shView=null;S.shOpen=null;shPick=null;save();renderSheets();});
+$('shBack').addEventListener('click',()=>{
+  const sh=shView?null:curSheet(), old=sh&&shNamed===sh.id&&sh.rows.length?shTwin(sh):null;
+  shNamed=null; shView=null;S.shOpen=null;shPick=null;save();renderSheets();
+  if(old) askReplace(sh,()=>{S.sheets=S.sheets.filter(x=>x!==old);S.pr.sheetId=sh.id;save();renderSheets();},()=>{});
+});
 $('shShare').addEventListener('click',()=>{const sh=curSheet();if(sh)shareSheet(sh);});
 $('shRecvSave').addEventListener('click',()=>{if(shView)saveRecvSheet(shView);});
-$('shName').addEventListener('input',e=>{const sh=curSheet();if(sh){sh.title=e.target.value;save();drawPreview(sh);}});
+$('shName').addEventListener('input',e=>{const sh=curSheet();if(sh){sh.title=e.target.value;shNamed=sh.id;save();drawPreview(sh);}});
 $('shSig').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const sh=curSheet();if(!sh||sh.m===b.dataset.sig)return;if(sh.rows.length){toast(T[S.lang].sh.sigLocked);return;}sh.m=b.dataset.sig;shPick=null;save();renderSheets();}));
 $('shRef').addEventListener('click',()=>{const sh=curSheet();sh.ref=!sh.ref;save();renderSheets();});
 $('shPrev').addEventListener('click',()=>{if(shPage>0){shPage--;shSel=null;$('shMenu').hidden=true;drawPreview(curSheet());}});
@@ -1919,7 +1992,7 @@ function readHash(){
       return {kind:'s',prac:STU&&d.p===1?{bpm:intIn(d.b,40,200,80),every:[1,2,4,8].includes(d.e)?d.e:1,minutes:intIn(d.n,1,60,5)}:null,bpm:+d.b||0,sheet:{id:'view',title:String(d.t||T[S.lang].sh.newName).slice(0,50),m,ref:!!d.f,names:false,rows}};
     }
     const m=String(d.m), res=+d.r, s=String(d.s);
-    if(!RES_OPTS[m]||!RES_OPTS[m].includes(res)||!okRow(m,res,s)) throw 0;
+    if(!okRow(m,res,s)||(!STU&&!RES_OPTS[m].includes(res))) throw 0; /* v1.53: a student only plays it, so every division opens; elsewhere it can be saved, and "my patterns" holds only RES_OPTS */
     return {kind:'p',pat:{m,res,s,bpm:+d.b||0,name:String(d.n||T[S.lang].ed.untitled).slice(0,40)}};
   }catch(e){return {kind:'bad'};}
 }
@@ -1956,8 +2029,12 @@ function leaveLesson(){
 }
 function goTab(k){if(S.tab===k) return; if(playing) stop(); S.tab=k; if(k==='library'){S.level=1;normalizeLibrary();renderLibrary();} save(); renderText(); refreshTab();}
 function saveRecvSheet(sh){
+  const old=shTwin(sh);
+  if(old) askReplace(sh,()=>{S.sheets=S.sheets.filter(x=>x!==old);keepSheet(sh);},()=>keepSheet(sh)); else keepSheet(sh);
+}
+function keepSheet(sh){
   const copy=JSON.parse(JSON.stringify(sh)); copy.id='s'+Date.now().toString(36);
-  S.sheets.push(copy); shView=null; S.shOpen=copy.id; shPage=0; save();
+  S.sheets.push(copy); if(STU) S.pr.sheetId=copy.id; shView=null; S.shOpen=copy.id; shPage=0; save();
   goTab('sheets'); renderSheets(); window.scrollTo({top:0}); toast(T[S.lang].shr.savedSheet);
 }
 function showRecv(got,boot){
@@ -1977,14 +2054,14 @@ function showRecv(got,boot){
     $('rcvSave').addEventListener('click',()=>{closeRecv();saveRecvSheet(sh);});
     $('rcvView').addEventListener('click',()=>{closeRecv();shView=sh;S.shOpen=null;shPage=0;goTab('sheets');renderSheets();window.scrollTo({top:0});});
   }else{
-    const p=got.pat, e=T[S.lang].ed;
+    const p=got.pat;
     if(S.sig!==p.m){S.sig=p.m;normalizeLibrary();save();setBpm(curBpm());renderText();renderRows();renderLibrary();renderEditor();}
     if(p.bpm) applyBpm(p.m,p.bpm);
     const cells=parsePat(p.s);
     const card=patCard({id:'',m:p.m,lv:0,res:p.res,ghost:false,n:[p.name,p.name],cells}).el;
     card.classList.remove('sel'); card.querySelector('.pnum').remove(); card.querySelector('.dots').remove();
     card.querySelector('.pname b').textContent=p.name;
-    card.querySelector('.pname span').textContent=`${SIGL[p.m]} · ${e.res[p.m][RES_OPTS[p.m].indexOf(p.res)]}`;
+    card.querySelector('.pname span').textContent=`${SIGL[p.m]} · ${T[S.lang].sh.div[p.m][p.res]}`;
     const fresh=card.cloneNode(true);
     box.innerHTML=`<h3>${r.gotPat}</h3><div id="rcvCard"></div>${LES?tempoStep():''}<div class="col"><button class="btn pri" id="rcvSave">${r.save}</button><button class="btn" id="rcvView">${r.close}</button></div>`;
     $('rcvCard').appendChild(fresh);
@@ -2038,7 +2115,7 @@ function applyA11(){
   const r=$('bpmRange');set(r,'aria-label',a.bpm);set(r,'aria-valuetext',r.value+' BPM');
   document.querySelectorAll(TOG).forEach(b=>set(b,'aria-pressed',b.classList.contains('on')?'true':'false'));
   document.querySelectorAll('.switch').forEach(b=>{set(b,'role','switch');set(b,'aria-checked',b.classList.contains('on')?'true':'false');});
-  document.querySelectorAll('.row,.shcard').forEach(el=>{set(el,'role','button');set(el,'tabindex','0');const n=el.querySelector('.row-name,.shname b');if(n)set(el,'aria-label',n.textContent.replace(/\s+/g,' ').trim());});
+  document.querySelectorAll('.row,.shcard').forEach(el=>{set(el,'role','button');set(el,'tabindex','0');const n=el.querySelector('.row-name,.shnm,.shname b');if(n)set(el,'aria-label',n.textContent.replace(/\s+/g,' ').trim());});
   document.querySelectorAll('.pc[role=button]').forEach(el=>{set(el,'tabindex','0');const on=el.classList.contains('h'),d=el.querySelector('.ar').textContent==='↓'?a.down:a.up,c=el.querySelector('.ct').textContent;set(el,'aria-label',`${a.cell} ${c}, ${d}, ${on?a.hit:a.rest}`);set(el,'aria-pressed',on?'true':'false');});
   document.querySelectorAll('.prsrc').forEach(el=>set(el,'tabindex','0'));
   document.querySelectorAll('.swdel').forEach(b=>set(b,'tabindex','0'));

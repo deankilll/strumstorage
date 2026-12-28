@@ -1,7 +1,7 @@
-// StrumStorage service worker — v1.52
+// StrumStorage service worker — v1.53
 // The app page comes from the network first, so a new version shows up the next time the app is opened online.
 // Without a connection, the page and icons come from the cache, so the app works offline.
-const VERSION = 'strum-v1.52';
+const VERSION = 'strum-v1.53';
 const CORE = ['./', './index.html', './apple-touch-icon.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 // Only this app's old caches are deleted: the other apps on deankilll.github.io (the lessons page too) keep theirs.
