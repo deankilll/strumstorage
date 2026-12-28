@@ -425,6 +425,20 @@ button,[role=button],.pcard{touch-action:manipulation}
 .stu #rcvSave{display:none}
 .stu #rcvBox{max-width:620px}
 .stu #rcvCard{zoom:1.12}
+
+/* v1.52 opened from a lesson (student=1 with a ready practice or one pattern): one menu only, the student page's */
+.les .app>header,.les .tabs,.les.stu #stuCmp{display:none}
+@media(max-width:1180px){.les .app{padding-right:max(14px,env(safe-area-inset-right))}}
+.les:not(.lesrun) .stickytop{display:none}
+.lesset{display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto}
+.lesset h2{text-align:center;margin:0;font-size:1.375rem;color:var(--ink);overflow-wrap:anywhere}
+.lesset .prstart{min-height:72px;font-size:1.5rem}
+.lesset .prseg{padding:3px}.lesset .prseg button{min-width:44px}
+.lesset .rcvlist{background:var(--card)}
+.lestep{display:flex;align-items:center;gap:8px}
+.lestep button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem;padding:0}
+.lestep b{min-width:72px;text-align:center;font-size:1.0625rem;color:var(--ink)}
+.rcvbox .lestep{justify-content:center}
 </style>
 </head>
 <body>
@@ -439,7 +453,7 @@ button,[role=button],.pcard{touch-action:manipulation}
       <div class="setpanel" id="setPanel" hidden>
         <button class="setrow" id="themeBtn"><span id="themeLbl"></span><span class="seticon" id="themeIco"></span></button>
         <button class="setrow" id="langBtn"><span id="langLbl"></span><b id="langVal"></b></button>
-        <div class="setfoot"><span id="credit"></span><span class="ver">v1.51</span></div>
+        <div class="setfoot"><span id="credit"></span><span class="ver">v1.52</span></div>
       </div>
     </div>
   </header>
@@ -547,7 +561,7 @@ button,[role=button],.pcard{touch-action:manipulation}
 
 <script>
 const T = {
-  he:{lang:'עב',other:'EN',tagline:'מחסן הפריטות',
+  he:{les:{start:'התחל',tempo:'טמפו',back:'חזרה לשיעור',less:'פחות',more:'יותר'},lang:'עב',other:'EN',tagline:'מחסן הפריטות',
     langLbl:'שפה',settings:'הגדרות',
     tabs:{practice:'תרגול',compare:'השוואה',library:'מחסן',editor:'עורך',sheets:'דפים'},
     tap:'הקשה',play:'נגן',stop:'עצור',toDark:'מצב כהה',toLight:'מצב בהיר',
@@ -593,7 +607,7 @@ const T = {
     shr:{copied:'הקישור הועתק',gotSheet:'קיבלת דף פריטות',gotPat:'קיבלת פריטה',save:'שמור אצלי',view:'רק להציג',close:'סגור',savedSheet:'הדף נשמר אצלך',savedPat:'הפריטה נשמרה ב"הפריטות שלי"',already:'הפריטה הזו כבר שמורה אצלך',bad:'הקישור לא תקין',msgSheet:t=>`דף פריטות: ${t}`,msgPat:t=>`פריטה: ${t}`},
     soonEd:['העורך בדרך','בניית פריטה משלכם תגיע בגרסה הבאה.'],
     credit:'נוצר על ידי דין קילשטיין'},
-  en:{lang:'EN',other:'עב',tagline:'Your strumming pattern store',
+  en:{les:{start:'Start',tempo:'Tempo',back:'Back to the lesson',less:'Less',more:'More'},lang:'EN',other:'עב',tagline:'Your strumming pattern store',
     langLbl:'Language',settings:'Settings',
     tabs:{practice:'Practice',compare:'Compare',library:'Patterns',editor:'Editor',sheets:'Sheets'},
     tap:'Tap',play:'Play',stop:'Stop',toDark:'Dark mode',toLight:'Light mode',
@@ -764,11 +778,14 @@ if(!ROWS[S.sig]) S.sig='44';
 if(!S.theme) S.theme=document.documentElement.dataset.theme||'light';
 if(!Array.isArray(S.mine)) S.mine=[];
 const STU=new URLSearchParams(location.search).has('student'),TH_KEPT=S.theme;if(STU)S.theme='dark'; // v1.45: student mode is always dark and never saves it
+/* v1.52: LES = opened from a lesson (a ready practice or one pattern). Until it is closed nothing is written to the storage */
+let LES=null, noSave=false;
+const BOOT_RAW=(()=>{try{return localStorage.getItem('strumstorage.v1')}catch(e){return null}})();
 let lastRaw=null; /* what this tab last wrote; null when saving failed */
-function save(){try{const raw=JSON.stringify((LANG_Q||STU)?{...S,...(LANG_Q?{lang:LANG_KEPT}:{}),...(STU?{theme:TH_KEPT}:{})}:S);localStorage.setItem('strumstorage.v1',raw);lastRaw=raw;}catch(e){lastRaw=null;}}
+function save(){if(noSave) return;try{const raw=JSON.stringify((LANG_Q||STU)?{...S,...(LANG_Q?{lang:LANG_KEPT}:{}),...(STU?{theme:TH_KEPT}:{})}:S);localStorage.setItem('strumstorage.v1',raw);lastRaw=raw;}catch(e){lastRaw=null;}}
 /* v1.47: patterns and sheets saved in another open tab are taken in, so the next save here does not erase them */
 function syncStore(){
-  if(!lastRaw) return;
+  if(!lastRaw||LES) return;
   let raw=null,d; try{raw=localStorage.getItem('strumstorage.v1');if(!raw||raw===lastRaw) return;d=JSON.parse(raw);}catch(e){return;}
   if(!d||!Array.isArray(d.mine)||!Array.isArray(d.sheets)) return;
   lastRaw=raw;
@@ -1450,6 +1467,7 @@ let prCellEls=[], prNow=null, prClockT=null, prWake=null;
 function prSheet(){const l=S.sheets.filter(x=>x.m===S.sig&&x.rows.length);return l.find(x=>x.id===S.pr.sheetId)||l[0]||null;}
 function prPool(){
   const m=S.sig, o=S.pr, lang=S.lang==='he'?0:1, t=T[S.lang].pr, pool=[];
+  if(LES&&LES.sheet) return LES.sheet.rows.map((r,k)=>({res:r.res,cells:parsePat(r.s),name:r.name||T[S.lang].sh.rowLabel(k+1),tag:LES.sheet.title}));
   if(o.src.lib) PATS.filter(p=>p.m===m&&o.lvs.includes(p.lv)).forEach(p=>pool.push({res:p.res,cells:p.cells,name:p.n[lang].replace(/[⁦⁩]/g,''),tag:`${t.srcLbl.lib} · ${p.id}`}));
   if(o.src.sheet){const sh=prSheet(); if(sh) sh.rows.forEach(r=>pool.push({res:r.res,cells:parsePat(r.s),name:r.name,tag:`${t.srcLbl.sheet} · ${shTitle(sh)}`}));}
   if(o.src.mine) S.mine.filter(p=>p.m===m).forEach(p=>pool.push({res:+p.res,cells:parsePat(p.s),name:p.name,tag:t.srcLbl.mine}));
@@ -1477,8 +1495,10 @@ function prNextPool(prevLast){
 function mmss(sec){sec=Math.max(0,Math.floor(sec));return `${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;}
 function renderPractice(){
   $('prSetup').hidden=PR.running||PR.done; $('prRun').hidden=!PR.running; $('prDone').hidden=!PR.done;
+  document.documentElement.classList.toggle('lesrun',!!LES&&!!PR.running);
   if(PR.done){renderDone();return;}
   if(PR.running) return;
+  if(LES&&LES.sheet){renderLesson();return;}
   const t=T[S.lang].pr, o=S.pr, m=S.sig;
   const lvs=[...new Set(PATS.filter(p=>p.m===m).map(p=>p.lv))].sort();
   const sheets=S.sheets.filter(x=>x.m===m&&x.rows.length);
@@ -1529,6 +1549,21 @@ function renderPractice(){
   }
   W.querySelectorAll('[data-chr]').forEach(b=>b.addEventListener('click',()=>{o.chRate=b.dataset.chr==='x'?'x':+b.dataset.chr;upd();}));
   if($('prChBar')) $('prChBar').addEventListener('click',()=>{const i=$('prChText');o.chText=(o.chText.replace(/\s+$/,'')+' | ').replace(/^\s*\|\s*/,'');i.value=o.chText;save();i.focus();});
+  $('prGo').addEventListener('click',prStart);
+}
+/* v1.52: the practice of a lesson, ready to start */
+function tempoStep(){const t=T[S.lang].les;return `<div class="lestep" dir="ltr"><button data-bpm="-5" aria-label="${t.tempo}: ${t.less}">−</button><b id="lesBpm" aria-live="polite">${curBpm()} BPM</b><button data-bpm="5" aria-label="${t.tempo}: ${t.more}">+</button></div>`;}
+function wireTempo(el){el.querySelectorAll('[data-bpm]').forEach(b=>b.addEventListener('click',()=>{setBpm(curBpm()+ +b.dataset.bpm);$('lesBpm').textContent=`${curBpm()} BPM`;}));}
+function renderLesson(){
+  const t=T[S.lang], l=t.les, o=S.pr, sh=LES.sheet, W=$('prSetup');
+  W.innerHTML=`<div class="lesset"><h2 dir="auto">${esc(sh.title)}</h2><button class="prstart" id="prGo">▶ ${l.start}</button>
+  <div class="prcard"><div class="prrow"><b>${l.tempo}</b>${tempoStep()}</div>
+  <div class="prrow"><b>${t.pr.every}</b><div class="prseg" role="group" aria-label="${t.pr.every} (${t.pr.bars})">${[1,2,4,8].map(n=>`<button class="${o.every===n?'on':''}" data-every="${n}">${n}</button>`).join('')}</div></div>
+  <div class="prrow"><b>${t.pr.dur.minutes}</b><div class="lestep" dir="ltr"><button data-min="-1" aria-label="${t.pr.dur.minutes}: ${l.less}">−</button><b id="lesMin" aria-live="polite">${o.minutes}</b><button data-min="1" aria-label="${t.pr.dur.minutes}: ${l.more}">+</button></div></div></div>
+  <div class="rcvlist">${sh.rows.map((x,k)=>`<div class="rcvrow"><i>${k+1}</i><code>${arrowsOf(x.s)}</code></div>`).join('')}</div></div>`;
+  wireTempo(W);
+  W.querySelectorAll('[data-every]').forEach(b=>b.addEventListener('click',()=>{o.every=+b.dataset.every;W.querySelectorAll('[data-every]').forEach(x=>x.classList.toggle('on',x===b));}));
+  W.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>{o.minutes=Math.max(1,Math.min(60,o.minutes+ +b.dataset.min));$('lesMin').textContent=o.minutes;}));
   $('prGo').addEventListener('click',prStart);
 }
 function prStart(){
@@ -1633,9 +1668,9 @@ function renderDone(){
     <div class="prstat"><small>${t.played}</small><b>${st.played}</b></div>
     <div class="prstat"><small>${t.rounds}</small><b>${st.rounds}</b></div>
     <div class="prstat"><small>${t.tempo}</small><b dir="ltr">${st.from===st.to?st.from:`${st.from} → ${st.to}`}</b></div></div>
-    <div class="actions"><button class="btn pri" id="prAgain">${t.again}</button><button class="btn" id="prBack">${t.settings}</button></div></div>`;
+    <div class="actions"><button class="btn pri" id="prAgain">${t.again}</button><button class="btn" id="prBack">${LES?T[S.lang].les.back:t.settings}</button></div></div>`;
   $('prAgain').addEventListener('click',()=>{PR={running:false};prStart();});
-  $('prBack').addEventListener('click',()=>{PR={running:false};renderPractice();});
+  $('prBack').addEventListener('click',()=>{if(LES){leaveLesson();return;}PR={running:false};renderPractice();});
 }
 
 /* ---------- audio ---------- */
@@ -1812,7 +1847,7 @@ $('p1').addEventListener('click',()=>setBpm(curBpm()+1));
 $('p5').addEventListener('click',()=>setBpm(curBpm()+5));
 let taps=[];
 $('tapBtn').addEventListener('click',()=>{const n=performance.now();if(taps.length&&n-taps[taps.length-1]>2000)taps=[];taps.push(n);if(taps.length>5)taps.shift();if(taps.length>=2){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1);setBpm(60000/iv);}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rcv').hidden)closeRecv();else if(S.ed.open&&S.tab==='editor'&&$('setPanel').hidden)closeBuilder();return;}if(e.code==='Space'&&!e.target.closest('input,textarea,select,button,[role=button]')){e.preventDefault();if(!$('rcv').hidden){if(rcvPat)playing?stop():start();return;}if(S.tab==='sheets'){if(playing)stop();return;}if(S.tab==='practice'){PR.running?prFinish():(PR.done?null:prStart());return;}if(playing)stop();else if(canPlay())start();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('rcv').hidden)leaveRecv();else if(S.ed.open&&S.tab==='editor'&&$('setPanel').hidden)closeBuilder();return;}if(e.code==='Space'&&!e.target.closest('input,textarea,select,button,[role=button]')){e.preventDefault();if(!$('rcv').hidden){if(rcvPat)playing?stop():start();return;}if(S.tab==='sheets'){if(playing)stop();return;}if(S.tab==='practice'){PR.running?prFinish():(PR.done?null:prStart());return;}if(playing)stop();else if(canPlay())start();}});
 
 $('edName').addEventListener('input',e=>{S.ed.name=e.target.value;});
 $('heroAdd').addEventListener('click',()=>openBuilder());
@@ -1869,6 +1904,7 @@ function sharePat(p){
   const d={n:p.name,m:p.m,r:+p.res,s:p.s,b:S.bpms[p.m]};
   shareLink(baseUrl()+'#p='+b64e(d),p.name,T[S.lang].shr.msgPat(p.name));
 }
+const intIn=(v,a,b,def)=>Number.isInteger(v)&&v>=a&&v<=b?v:def;
 const RES_OK={'44':[1,2,3,4],'34':[1,2,3,4],'68':[3,6]};
 function okRow(m,res,s){return !!RES_OK[m]&&RES_OK[m].includes(res)&&typeof s==='string'&&/^[DU\- ]+$/.test(s)&&parsePat(s).length===BEATS[m]*res;}
 function readHash(){
@@ -1880,7 +1916,7 @@ function readHash(){
       const m=String(d.m); if(!Array.isArray(d.r)) throw 0;
       const rows=d.r.map(x=>({res:+x[0],s:String(x[1]),name:String(x[2]||'').slice(0,40)})).filter(x=>okRow(m,x.res,x.s)).slice(0,MAX_ROWS);
       if(!rows.length) throw 0;
-      return {kind:'s',bpm:+d.b||0,sheet:{id:'view',title:String(d.t||T[S.lang].sh.newName).slice(0,50),m,ref:!!d.f,names:false,rows}};
+      return {kind:'s',prac:STU&&d.p===1?{bpm:intIn(d.b,40,200,80),every:[1,2,4,8].includes(d.e)?d.e:1,minutes:intIn(d.n,1,60,5)}:null,bpm:+d.b||0,sheet:{id:'view',title:String(d.t||T[S.lang].sh.newName).slice(0,50),m,ref:!!d.f,names:false,rows}};
     }
     const m=String(d.m), res=+d.r, s=String(d.s);
     if(!RES_OPTS[m]||!RES_OPTS[m].includes(res)||!okRow(m,res,s)) throw 0;
@@ -1890,13 +1926,44 @@ function readHash(){
 /* v1.40: a shared link opens at the sender's tempo (the metronome is ready) */
 function applyBpm(m,b){b=Math.max(40,Math.min(200,Math.round(+b)));if(!b)return;S.bpms[m]=b;if(S.sig===m)setBpm(b);else save();}
 function closeRecv(){if(playing)stop();rcvPat=null;rcvNow=null;$('rcv').hidden=true;$('rcvBox').innerHTML='';}
+function leaveRecv(){LES?leaveLesson():closeRecv();}
+/* v1.52: what a lesson changes is put back when it is closed, and never saved */
+const LES_KEYS=['sig','bpms','pr','tab','pat','level','active','shOpen','minePat'];
+const isLesson=g=>!!g&&STU&&(g.kind==='p'||!!g.prac);
+function enterLesson(g){
+  const keep=LES?LES.keep:JSON.stringify(LES_KEYS.map(k=>S[k]));
+  LES={keep,sheet:g.prac?g.sheet:null}; noSave=true; document.documentElement.classList.add('les');
+  if(!g.prac) return;
+  const m=g.sheet.m; S.sig=m; S.active=({'44':3,'34':2,'68':1})[m]; S.tab='practice'; S.shOpen=null; normalizeLibrary();
+  S.bpms[m]=g.prac.bpm;
+  S.pr=Object.assign(JSON.parse(JSON.stringify(PR_DEF)),{every:g.prac.every,mode:'minutes',minutes:g.prac.minutes,ramp:false,shuffle:false,chOn:false});
+}
+function exitLesson(){
+  if(!LES) return;
+  if(playing) stop(); closeRecv(); PR={running:false};
+  JSON.parse(LES.keep).forEach((v,i)=>{S[LES_KEYS[i]]=v;});
+  LES=null; document.documentElement.classList.remove('les','lesrun');
+  renderText(); renderRows(); renderLibrary(); renderEditor(); renderSheets(); setBpm(curBpm());
+  noSave=false; lastRaw=BOOT_RAW||'-'; syncStore();
+}
+/* the student page closes the tool; a page that does not know the message leaves it open, and then it closes here as before */
+function leaveLesson(){
+  if(!LES||LES.leaving) return;
+  if(playing) stop();
+  const me=LES; me.leaving=true;
+  if(parent!==window) parent.postMessage({type:'sp-close'},location.origin);
+  setTimeout(()=>{if(LES===me) exitLesson();},300);
+}
 function goTab(k){if(S.tab===k) return; if(playing) stop(); S.tab=k; if(k==='library'){S.level=1;normalizeLibrary();renderLibrary();} save(); renderText(); refreshTab();}
 function saveRecvSheet(sh){
   const copy=JSON.parse(JSON.stringify(sh)); copy.id='s'+Date.now().toString(36);
   S.sheets.push(copy); shView=null; S.shOpen=copy.id; shPage=0; save();
   goTab('sheets'); renderSheets(); window.scrollTo({top:0}); toast(T[S.lang].shr.savedSheet);
 }
-function showRecv(got){
+function showRecv(got,boot){
+  if(isLesson(got)){if(!boot){if(playing) stop(); closeRecv(); PR={running:false}; enterLesson(got); renderText(); renderRows(); renderLibrary(); renderEditor(); renderSheets(); setBpm(curBpm());}}
+  else if(got.kind!=='bad') exitLesson();
+  if(LES&&got.prac) return;
   const r=T[S.lang].shr, box=$('rcvBox');
   if(got.kind==='bad'){toast(r.bad);return;}
   if(playing) stop();
@@ -1919,7 +1986,7 @@ function showRecv(got){
     card.querySelector('.pname b').textContent=p.name;
     card.querySelector('.pname span').textContent=`${SIGL[p.m]} · ${e.res[p.m][RES_OPTS[p.m].indexOf(p.res)]}`;
     const fresh=card.cloneNode(true);
-    box.innerHTML=`<h3>${r.gotPat}</h3><div id="rcvCard"></div><div class="col"><button class="btn pri" id="rcvSave">${r.save}</button><button class="btn" id="rcvView">${r.close}</button></div>`;
+    box.innerHTML=`<h3>${r.gotPat}</h3><div id="rcvCard"></div>${LES?tempoStep():''}<div class="col"><button class="btn pri" id="rcvSave">${r.save}</button><button class="btn" id="rcvView">${r.close}</button></div>`;
     $('rcvCard').appendChild(fresh);
     rcvPat={m:p.m,res:p.res,cells,els:[...fresh.querySelectorAll('.pc')],btn:fresh.querySelector('.pplay')};
     fresh.addEventListener('click',()=>{playing?stop():start();});
@@ -1929,11 +1996,12 @@ function showRecv(got){
       const id='m'+Date.now().toString(36); S.mine.push({id,m:p.m,res:p.res,s:p.s,name:p.name}); S.minePat=id; save();
       goTab('editor'); renderEditor(); window.scrollTo({top:0}); toast(r.savedPat);
     });
-    $('rcvView').addEventListener('click',closeRecv);
+    $('rcvView').addEventListener('click',leaveRecv);
+    if(LES) wireTempo(box);
   }
   $('rcv').hidden=false;
 }
-$('rcv').addEventListener('click',e=>{if(e.target===$('rcv'))closeRecv();});
+$('rcv').addEventListener('click',e=>{if(e.target===$('rcv'))leaveRecv();});
 window.addEventListener('hashchange',()=>{const g=readHash();if(g)showRecv(g);});
 
 /* v1.45 student mode (?student=1) */
@@ -1948,8 +2016,9 @@ if(STU){
   setTimeout(lbl,0);
 }
 if(S.shOpen&&!S.sheets.some(x=>x.id===S.shOpen)) S.shOpen=null;
+{const g=readHash(); if(isLesson(g)) enterLesson(g); /* before the first save */
 renderText(); renderRows(); renderLibrary(); renderEditor(); renderSheets(); setBpm(curBpm());
-{const g=readHash(); if(g) showRecv(g);}
+if(g) showRecv(g,true);}
 </script>
 <script>
 
